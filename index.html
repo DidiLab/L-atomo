@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔬 L'Atomo – Scienze Integrate</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #111827;
+    --card: #1a2236;
+    --card2: #1e2d45;
+    --accent: #38bdf8;
+    --accent2: #f472b6;
+    --accent3: #a78bfa;
+    --accent4: #34d399;
+    --accent5: #fb923c;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --border: rgba(56,189,248,0.2);
+    --glow: rgba(56,189,248,0.15);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ===== STARS BG ===== */
+  .stars {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .star {
+    position: absolute; background: white; border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.1; } to { opacity: 0.9; } }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+
+  /* ===== HEADER ===== */
+  header {
+    text-align: center; padding: 50px 20px 30px;
+    position: relative; z-index: 1;
+  }
+  header .tag {
+    display: inline-block; background: rgba(56,189,248,0.15);
+    border: 1px solid var(--accent); color: var(--accent);
+    padding: 5px 16px; border-radius: 20px; font-size: 13px;
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px;
+  }
+  header h1 {
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    font-weight: 900; line-height: 1.1;
+    background: linear-gradient(135deg, var(--accent), var(--accent3), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  header p { color: var(--text2); font-size: 1.1rem; margin-top: 12px; }
+
+  /* ===== NAV ===== */
+  nav {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin: 30px 0; position: relative; z-index: 1;
+  }
+  .nav-btn {
+    padding: 10px 20px; border-radius: 50px; border: 2px solid var(--border);
+    background: var(--card); color: var(--text2); cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px;
+    transition: all 0.3s; white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    border-color: var(--accent); color: var(--accent);
+    background: rgba(56,189,248,0.1); transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(56,189,248,0.2);
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; animation: fadeIn 0.5s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px;
+    margin-bottom: 24px;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+  }
+  .card h2 {
+    font-size: 1.5rem; font-weight: 800; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card h2 .icon { font-size: 1.6rem; }
+  .card p { color: var(--text2); line-height: 1.8; font-size: 1.05rem; }
+  .card p strong { color: var(--accent); }
+  .highlight-box {
+    background: rgba(56,189,248,0.08); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 14px 18px; margin: 16px 0;
+    color: var(--text); font-size: 1rem; line-height: 1.7;
+  }
+  .highlight-box.pink { background: rgba(244,114,182,0.08); border-color: var(--accent2); }
+  .highlight-box.purple { background: rgba(167,139,250,0.08); border-color: var(--accent3); }
+  .highlight-box.green { background: rgba(52,211,153,0.08); border-color: var(--accent4); }
+  .highlight-box.orange { background: rgba(251,146,60,0.08); border-color: var(--accent5); }
+
+  /* ===== PARTICLES TABLE ===== */
+  .particles-table {
+    width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem;
+  }
+  .particles-table th {
+    background: rgba(56,189,248,0.15); color: var(--accent);
+    padding: 12px 16px; text-align: left; font-weight: 800;
+    border-bottom: 2px solid var(--border);
+  }
+  .particles-table td {
+    padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text2);
+  }
+  .particles-table tr:hover td { background: rgba(255,255,255,0.03); }
+  .badge {
+    display: inline-block; padding: 3px 12px; border-radius: 20px;
+    font-weight: 800; font-size: 0.85rem;
+  }
+  .badge.pos { background: rgba(251,146,60,0.2); color: var(--accent5); }
+  .badge.neg { background: rgba(56,189,248,0.2); color: var(--accent); }
+  .badge.neu { background: rgba(52,211,153,0.2); color: var(--accent4); }
+
+  /* ===== ATOM VISUALIZER ===== */
+  .atom-container {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 0;
+  }
+  .atom-svg-wrap {
+    position: relative; width: 320px; height: 320px;
+  }
+  #atom-canvas { width: 320px; height: 320px; }
+  .atom-legend {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    margin-top: 20px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.9rem; color: var(--text2);
+  }
+  .legend-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+  }
+  .atom-controls {
+    display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; justify-content: center;
+  }
+  .atom-controls select {
+    background: var(--card2); border: 1px solid var(--border);
+    color: var(--text); padding: 8px 16px; border-radius: 10px;
+    font-family: 'Nunito', sans-serif; font-size: 0.95rem; cursor: pointer;
+  }
+
+  /* ===== PERIODIC TABLE ===== */
+  .ptable-wrap { overflow-x: auto; padding-bottom: 10px; }
+  .ptable {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(46px, 1fr));
+    gap: 3px;
+    min-width: 860px;
+    margin: 0 auto;
+  }
+  .el {
+    background: var(--card2); border-radius: 6px; padding: 4px;
+    text-align: center; cursor: pointer; transition: all 0.2s;
+    border: 1px solid transparent; position: relative;
+  }
+  .el:hover { transform: scale(1.12); z-index: 10; }
+  .el .el-num { font-size: 9px; color: var(--text2); font-weight: 700; }
+  .el .el-sym { font-size: 16px; font-weight: 900; line-height: 1.1; }
+  .el .el-name { font-size: 7px; color: var(--text2); }
+  .el.alkali { background: rgba(251,146,60,0.2); border-color: rgba(251,146,60,0.4); }
+  .el.alkali .el-sym { color: var(--accent5); }
+  .el.alkaline { background: rgba(250,204,21,0.15); border-color: rgba(250,204,21,0.3); }
+  .el.alkaline .el-sym { color: #fbbf24; }
+  .el.transition { background: rgba(244,114,182,0.15); border-color: rgba(244,114,182,0.3); }
+  .el.transition .el-sym { color: var(--accent2); }
+  .el.nonmetal { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.3); }
+  .el.nonmetal .el-sym { color: var(--accent4); }
+  .el.noble { background: rgba(167,139,250,0.15); border-color: rgba(167,139,250,0.3); }
+  .el.noble .el-sym { color: var(--accent3); }
+  .el.metalloid { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.3); }
+  .el.metalloid .el-sym { color: var(--accent); }
+  .el.halogen { background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.3); }
+  .el.halogen .el-sym { color: #fbbf24; }
+  .el.lanthanide { background: rgba(99,102,241,0.15); border-color: rgba(99,102,241,0.3); }
+  .el.lanthanide .el-sym { color: #818cf8; }
+  .el.actinide { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.3); }
+  .el.actinide .el-sym { color: #f87171; }
+  .el.selected { box-shadow: 0 0 0 2px white; transform: scale(1.15); z-index: 20; }
+  .el-spacer { visibility: hidden; }
+
+  .el-detail {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; margin-top: 20px; display: flex; gap: 20px; flex-wrap: wrap;
+    align-items: center;
+  }
+  .el-detail-sym {
+    font-size: 4rem; font-weight: 900; width: 100px; height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 16px; border: 2px solid var(--border);
+    flex-shrink: 0;
+  }
+  .el-detail-info { flex: 1; min-width: 200px; }
+  .el-detail-info h3 { font-size: 1.4rem; font-weight: 800; }
+  .el-detail-row { display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap; }
+  .el-detail-cell { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 8px 14px; }
+  .el-detail-cell .label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+  .el-detail-cell .value { font-size: 1.1rem; font-weight: 800; color: var(--accent); }
+
+  .ptable-legend {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0;
+  }
+  .ptable-legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text2);
+  }
+  .ptable-legend-dot {
+    width: 12px; height: 12px; border-radius: 3px;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px; margin-bottom: 16px;
+  }
+  .quiz-question {
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; line-height: 1.6;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 12px 16px; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 1rem; color: var(--text);
+    text-align: left; transition: all 0.25s; font-weight: 600;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: rgba(56,189,248,0.08); }
+  .quiz-opt.correct { border-color: var(--accent4) !important; background: rgba(52,211,153,0.15) !important; color: var(--accent4) !important; }
+  .quiz-opt.wrong { border-color: var(--accent2) !important; background: rgba(244,114,182,0.1) !important; color: var(--accent2) !important; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback {
+    margin-top: 12px; padding: 12px 16px; border-radius: 10px;
+    font-weight: 700; font-size: 0.95rem; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(52,211,153,0.15); color: var(--accent4); }
+  .quiz-feedback.ko { background: rgba(244,114,182,0.1); color: var(--accent2); }
+
+  /* ===== MATCH ===== */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-item {
+    background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 10px 14px; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.95rem; color: var(--text);
+    font-weight: 600; transition: all 0.2s; user-select: none;
+  }
+  .match-item:hover { border-color: var(--accent3); }
+  .match-item.selected { border-color: var(--accent3); background: rgba(167,139,250,0.15); }
+  .match-item.matched { border-color: var(--accent4); background: rgba(52,211,153,0.15); color: var(--accent4); cursor: default; }
+  .match-item.wrong-match { border-color: var(--accent2); background: rgba(244,114,182,0.1); }
+
+  /* ===== FILL BLANK ===== */
+  .fill-sentence { font-size: 1.05rem; line-height: 2.2; color: var(--text); }
+  .fill-input {
+    background: rgba(56,189,248,0.1); border: 2px solid var(--accent);
+    border-radius: 8px; padding: 2px 10px; width: 120px; color: var(--text);
+    font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700;
+    display: inline-block; text-align: center; outline: none;
+  }
+  .fill-input.correct { border-color: var(--accent4); background: rgba(52,211,153,0.15); }
+  .fill-input.wrong { border-color: var(--accent2); background: rgba(244,114,182,0.1); }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px; border-radius: 12px; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+    transition: all 0.25s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    color: white;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(56,189,248,0.3); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.07); border: 1px solid var(--border); color: var(--text);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+  .btn-row { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+
+  /* ===== SCORE ===== */
+  .score-bar-wrap { background: rgba(255,255,255,0.06); border-radius: 10px; height: 10px; margin: 8px 0; overflow: hidden; }
+  .score-bar { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--accent4), var(--accent)); transition: width 0.6s; }
+  .score-display { text-align: center; font-size: 1.8rem; font-weight: 900; color: var(--accent4); margin: 10px 0; }
+
+  /* ===== IONS & ISOTOPES ===== */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .compare-card {
+    background: rgba(255,255,255,0.03); border-radius: 14px; padding: 18px;
+    border: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+  }
+  .compare-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+  .compare-card .big { font-size: 2.5rem; font-weight: 900; margin: 10px 0; }
+  .compare-card p { font-size: 0.9rem; color: var(--text2); }
+
+  /* ===== PROGRESS TRACKER ===== */
+  .progress-wrap {
+    display: flex; gap: 4px; margin: 16px 0; justify-content: center;
+  }
+  .progress-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); transition: all 0.3s;
+  }
+  .progress-dot.done { background: var(--accent4); }
+  .progress-dot.current { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+  /* ===== RESPONSIVE – TABLET ===== */
+  @media (max-width: 768px) {
+    header { padding: 30px 16px 20px; }
+    header h1 { font-size: 2rem; }
+    .container { padding: 12px; }
+    .card { padding: 20px 16px; }
+    .card h2 { font-size: 1.25rem; }
+    .card p { font-size: 1rem; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .particles-table { font-size: 0.85rem; }
+    .particles-table th, .particles-table td { padding: 8px 10px; }
+    nav { gap: 6px; padding: 0 12px; }
+    .nav-btn { padding: 8px 14px; font-size: 13px; }
+    /* ottetto flex → column on tablet */
+    div[style*="display:flex; align-items:center; gap:24px"] {
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+  }
+
+  /* ===== RESPONSIVE – MOBILE ===== */
+  @media (max-width: 480px) {
+    header { padding: 20px 12px 16px; }
+    header h1 { font-size: 1.55rem; line-height: 1.2; }
+    header p { font-size: 0.95rem; }
+    header .tag { font-size: 11px; padding: 4px 12px; }
+
+    /* Nav: scrollabile orizzontalmente su mobile */
+    nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      padding: 0 12px 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex-shrink: 0;
+      padding: 9px 14px;
+      font-size: 12px;
+    }
+
+    .container { padding: 8px; }
+    .card { padding: 16px 12px; border-radius: 14px; margin-bottom: 16px; }
+    .card h2 { font-size: 1.1rem; }
+    .card p, .highlight-box { font-size: 0.92rem; line-height: 1.7; }
+
+    /* Tabella particelle scrollabile */
+    .particles-table { font-size: 0.78rem; min-width: 420px; }
+    .card > .particles-table,
+    .card table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .particles-table th, .particles-table td { padding: 7px 8px; white-space: nowrap; }
+
+    /* Griglie → colonna singola */
+    .compare-grid { grid-template-columns: 1fr; gap: 10px; }
+    .match-grid { grid-template-columns: 1fr; }
+
+    /* Bottoni full-width su mobile */
+    .btn { width: 100%; justify-content: center; padding: 13px 16px; }
+    .btn-row { flex-direction: column; gap: 8px; }
+
+    /* Atom canvas centrato e ridimensionato */
+    #atom-canvas { width: 260px !important; height: 260px !important; }
+    .atom-controls select { font-size: 0.85rem; }
+
+    /* Tavola periodica scrollabile */
+    .ptable-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ptable { min-width: 600px; }
+    .el .el-name { display: none; }
+    .el { padding: 2px; }
+    .el .el-sym { font-size: 11px; }
+    .el .el-num { font-size: 7px; }
+    .el-detail { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .el-detail-sym { width: 70px; height: 70px; font-size: 2.6rem; }
+    .el-detail-row { gap: 8px; }
+    .el-detail-cell { padding: 6px 10px; }
+    .el-detail-cell .value { font-size: 0.95rem; }
+    .ptable-legend { gap: 6px; }
+    .ptable-legend-item { font-size: 10px; }
+
+    /* Diagrammi atomi ottetto: SVG più piccolo */
+    svg[viewBox="0 0 200 200"] { width: 160px !important; height: 160px !important; }
+    svg[viewBox="0 0 220 220"] { width: 170px !important; height: 170px !important; }
+    svg[viewBox="0 0 160 160"] { width: 130px !important; height: 130px !important; }
+    svg[viewBox="0 0 420 240"] { width: 100% !important; height: auto !important; }
+    svg[viewBox="0 0 120 120"] { width: 100px !important; height: 100px !important; }
+
+    /* Isotopi: flex → colonna */
+    div[style*="display:flex; align-items:center; gap:24px; flex-wrap:wrap"] {
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+    }
+    /* Griglie 3 colonne → 1 colonna su mobile */
+    div[style*="grid-template-columns: 1fr 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+    /* Ioni: le frecce diventano verticali */
+    div[style*="font-size:2rem; color:#fb923c"],
+    div[style*="font-size:2rem; color:#38bdf8"] {
+      transform: rotate(90deg);
+    }
+
+    /* Quiz */
+    .quiz-question { font-size: 1rem; }
+    .quiz-opt { font-size: 0.9rem; padding: 10px 12px; }
+    .fill-sentence { font-size: 0.9rem; line-height: 2.4; }
+    .fill-input { width: 100px; font-size: 0.9rem; }
+    .match-item { font-size: 0.88rem; padding: 9px 12px; }
+    .score-display { font-size: 1.5rem; }
+
+    /* Footer */
+    footer { padding: 20px 12px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<header>
+  <div class="tag">⚗️ Scienze Integrate · Classe 2ª</div>
+  <h1>L'Atomo & la Tavola Periodica</h1>
+  <p>Scopri i mattoncini che compongono tutta la materia dell'universo!</p>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showSection('lezione')">📚 Lezione</button>
+  <button class="nav-btn" onclick="showSection('atomo3d')">⚛️ Atomo Interattivo</button>
+  <button class="nav-btn" onclick="showSection('tavola')">🧪 Tavola Periodica</button>
+  <button class="nav-btn" onclick="showSection('quiz')">🎯 Quiz</button>
+  <button class="nav-btn" onclick="showSection('completa')">✏️ Completa</button>
+  <button class="nav-btn" onclick="showSection('collega')">🔗 Collega</button>
+</nav>
+
+<div class="container">
+
+<!-- ===================== LEZIONE ===================== -->
+<div class="section active" id="lezione">
+
+  <!-- COS'È L'ATOMO -->
+  <div class="card">
+    <h2><span class="icon">🌌</span> Cos'è l'Atomo?</h2>
+    <p>Tutto ciò che ci circonda – l'aria che respiri, l'acqua che bevi, il tuo corpo – è fatto di <strong>materia</strong>. Ma se potessimo tagliare la materia in pezzettini sempre più piccoli, alla fine arriveremmo a qualcosa di così minuscolo che non si può più dividere (o quasi): <strong>l'atomo</strong>.</p>
+    <div class="highlight-box">
+      🔬 <strong>L'atomo</strong> è la più piccola parte di un elemento chimico che ne conserva le proprietà. È talmente piccolo che in un singolo capello ce ne stanno circa <strong>un milione</strong> in fila!
+    </div>
+    <p>La parola "atomo" viene dal greco antico <strong>ἄτομος (àtomos)</strong> che significa <em>"non divisibile"</em>. Gli antichi Greci avevano già intuito che esistesse qualcosa di così piccolo, anche senza poterlo vedere!</p>
+  </div>
+
+  <!-- PARTICELLE SUBATOMICHE -->
+  <div class="card">
+    <h2><span class="icon">🔴🔵⚪</span> Le Particelle Subatomiche</h2>
+    <p>L'atomo non è una pallina piena: al suo interno troviamo delle <strong>particelle più piccole</strong>, chiamate <em>particelle subatomiche</em>. Sono tre:</p>
+    <table class="particles-table">
+      <thead>
+        <tr>
+          <th>Particella</th>
+          <th>Simbolo</th>
+          <th>Carica</th>
+          <th>Dove si trova?</th>
+          <th>Massa relativa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Protone</strong> 🔴</td>
+          <td>p⁺</td>
+          <td><span class="badge pos">+ Positiva</span></td>
+          <td>Nel nucleo</td>
+          <td>≈ 1 uma</td>
+        </tr>
+        <tr>
+          <td><strong>Neutrone</strong> ⚪</td>
+          <td>n⁰</td>
+          <td><span class="badge neu">Neutro (0)</span></td>
+          <td>Nel nucleo</td>
+          <td>≈ 1 uma</td>
+        </tr>
+        <tr>
+          <td><strong>Elettrone</strong> 🔵</td>
+          <td>e⁻</td>
+          <td><span class="badge neg">− Negativa</span></td>
+          <td>Intorno al nucleo</td>
+          <td>≈ 0 (trascurabile)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="highlight-box">
+      💡 <strong>Come ricordarlo:</strong> <em>Pro</em>tone → carica <em>Pro</em>-positiva (+). <em>Ele</em>ttrone → carica negativa, come l'<em>ele</em>ttricità nei fili. <em>Neu</em>trone → <em>neu</em>tro, senza carica.
+    </div>
+
+    <!-- DIAGRAMMA STATICO PARTICELLE -->
+    <div style="margin-top:20px; text-align:center;">
+      <div style="font-size:0.8rem; font-weight:800; color:var(--accent2); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Struttura dell'atomo – esempio: Litio (Z=3, A=7)</div>
+      <svg viewBox="0 0 420 240" style="width:100%; max-width:420px; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+        <!-- orbit ring -->
+        <circle cx="150" cy="120" r="90" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5,4" opacity="0.5"/>
+        <!-- nucleus background glow -->
+        <circle cx="150" cy="120" r="36" fill="rgba(239,68,68,0.12)"/>
+        <!-- nucleus circle -->
+        <circle cx="150" cy="120" r="26" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+        <!-- proton 1 -->
+        <circle cx="143" cy="113" r="8" fill="#ef4444"/>
+        <text x="143" y="117" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">p⁺</text>
+        <!-- proton 2 -->
+        <circle cx="157" cy="113" r="8" fill="#ef4444"/>
+        <text x="157" y="117" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">p⁺</text>
+        <!-- proton 3 -->
+        <circle cx="150" cy="127" r="8" fill="#ef4444"/>
+        <text x="150" y="131" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">p⁺</text>
+        <!-- neutron 1 -->
+        <circle cx="136" cy="124" r="7" fill="#64748b"/>
+        <text x="136" y="128" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">n⁰</text>
+        <!-- neutron 2 -->
+        <circle cx="164" cy="124" r="7" fill="#64748b"/>
+        <text x="164" y="128" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">n⁰</text>
+        <!-- neutron 3 -->
+        <circle cx="142" cy="108" r="7" fill="#64748b" opacity="0.7"/>
+        <text x="142" y="112" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">n⁰</text>
+        <!-- neutron 4 -->
+        <circle cx="158" cy="108" r="7" fill="#64748b" opacity="0.7"/>
+        <text x="158" y="112" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">n⁰</text>
+        <!-- electron 1 -->
+        <circle cx="150" cy="30" r="8" fill="#38bdf8"/>
+        <text x="150" y="34" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+        <!-- electron 2 -->
+        <circle cx="60" cy="120" r="8" fill="#38bdf8"/>
+        <text x="60" y="124" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+        <!-- electron 3 -->
+        <circle cx="220" cy="75" r="8" fill="#38bdf8"/>
+        <text x="220" y="79" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+        <!-- LABELS right side -->
+        <!-- nucleus label -->
+        <line x1="180" y1="120" x2="240" y2="80" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+        <rect x="240" y="60" width="160" height="40" rx="8" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.4)" stroke-width="1"/>
+        <text x="320" y="76" text-anchor="middle" font-size="11" fill="#ef4444" font-family="Nunito" font-weight="800">NUCLEO</text>
+        <text x="320" y="91" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="Nunito">3 protoni (p⁺) + 4 neutroni (n⁰)</text>
+        <!-- orbit label -->
+        <line x1="150" y1="30" x2="240" y2="140" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+        <rect x="240" y="124" width="160" height="40" rx="8" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.35)" stroke-width="1"/>
+        <text x="320" y="140" text-anchor="middle" font-size="11" fill="#38bdf8" font-family="Nunito" font-weight="800">LIVELLO ENERGETICO</text>
+        <text x="320" y="155" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="Nunito">3 elettroni (e⁻) in orbita</text>
+        <!-- orbit ring label -->
+        <line x1="150" y1="210" x2="240" y2="195" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+        <rect x="240" y="178" width="160" height="30" rx="8" fill="rgba(167,139,250,0.1)" stroke="rgba(167,139,250,0.3)" stroke-width="1"/>
+        <text x="320" y="198" text-anchor="middle" font-size="9.5" fill="#a78bfa" font-family="Nunito" font-weight="800">Orbita (traiettoria e⁻)</text>
+      </svg>
+      <div style="display:flex; gap:16px; justify-content:center; margin-top:12px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:6px; font-size:0.85rem; color:var(--text2);"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ef4444;"></span> Protone (p⁺) – carica positiva</div>
+        <div style="display:flex; align-items:center; gap:6px; font-size:0.85rem; color:var(--text2);"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#64748b;"></span> Neutrone (n⁰) – neutro</div>
+        <div style="display:flex; align-items:center; gap:6px; font-size:0.85rem; color:var(--text2);"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#38bdf8;"></span> Elettrone (e⁻) – carica negativa</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NUCLEO E ELETTRONI -->
+  <div class="card">
+    <h2><span class="icon">🎯</span> Nucleo e Orbitali</h2>
+    <p>L'atomo ha una struttura ben precisa, come un piccolo sistema solare:</p>
+    <div class="highlight-box">
+      🔴⚪ <strong>Il NUCLEO</strong> si trova al <strong>centro</strong> dell'atomo e contiene i <strong>protoni</strong> (carichi +) e i <strong>neutroni</strong> (neutri). Il nucleo è molto denso e piccolo rispetto all'atomo intero.
+    </div>
+    <div class="highlight-box purple">
+      🔵 Gli <strong>ELETTRONI</strong> girano <strong>intorno al nucleo</strong> a velocità altissima, organizzati in <strong>livelli energetici</strong> (chiamati anche "gusci" o "orbite"). Non stanno fermi!
+    </div>
+    <p style="margin-top:14px;">I due livelli che studiamo hanno ciascuno un numero massimo di elettroni:</p>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:10px;">
+      <div class="highlight-box" style="text-align:center; margin:0; padding:20px;">
+        <div style="font-size:1.4rem; font-weight:900; color:var(--accent)">1° livello</div>
+        <div style="font-size:2.6rem; font-weight:900; margin:6px 0;">2 e⁻</div>
+        <div style="font-size:0.88rem; color:var(--text2);">Es: Idrogeno (1), Elio (2)</div>
+      </div>
+      <div class="highlight-box pink" style="text-align:center; margin:0; padding:20px;">
+        <div style="font-size:1.4rem; font-weight:900; color:var(--accent2)">2° livello</div>
+        <div style="font-size:2.6rem; font-weight:900; margin:6px 0;">8 e⁻</div>
+        <div style="font-size:0.88rem; color:var(--text2);">Es: Neon (2,8), Ossigeno (2,6)</div>
+      </div>
+    </div>
+
+    <!-- REGOLA DELL'OTTETTO -->
+    <div style="margin-top:22px; background:linear-gradient(135deg, rgba(167,139,250,0.12), rgba(52,211,153,0.08)); border:2px solid rgba(167,139,250,0.4); border-radius:16px; padding:22px;">
+      <div style="font-size:1.3rem; font-weight:900; color:var(--accent3); margin-bottom:10px;">🏆 La Regola dell'Ottetto</div>
+      <p style="color:var(--text); line-height:1.8;">Un atomo è <strong>stabile</strong> quando il suo livello esterno è completo. Per il <strong>2° livello</strong>, la configurazione stabile si raggiunge con <strong>8 elettroni</strong>. Questa tendenza a completare il livello esterno guida la maggior parte delle reazioni chimiche.</p>
+
+      <!-- THREE STATIC SVG ATOM DIAGRAMS - stacked vertically, large and clear -->
+      <div style="display:flex; flex-direction:column; gap:24px; margin-top:20px;">
+
+        <!-- NEON -->
+        <div style="background:rgba(52,211,153,0.08); border-radius:16px; padding:20px; border:1px solid rgba(52,211,153,0.3); display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+          <svg viewBox="0 0 200 200" style="width:200px; height:200px; flex-shrink:0;" xmlns="http://www.w3.org/2000/svg">
+            <!-- orbit 1 -->
+            <circle cx="100" cy="100" r="36" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+            <!-- orbit 2 -->
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+            <!-- nucleus -->
+            <circle cx="100" cy="100" r="22" fill="rgba(239,68,68,0.2)"/>
+            <circle cx="100" cy="100" r="16" fill="#1e293b" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="100" y="105" text-anchor="middle" font-size="12" fill="white" font-family="Nunito" font-weight="900">Ne</text>
+            <!-- 2 electrons orbit 1 (top/bottom) -->
+            <circle cx="100" cy="64" r="9" fill="#38bdf8"/>
+            <text x="100" y="68" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="100" cy="136" r="9" fill="#38bdf8"/>
+            <text x="100" y="140" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <!-- 8 electrons orbit 2 -->
+            <circle cx="100" cy="28" r="9" fill="#f472b6"/>
+            <text x="100" y="32" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="151" cy="49" r="9" fill="#f472b6"/>
+            <text x="151" y="53" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="172" cy="100" r="9" fill="#f472b6"/>
+            <text x="172" y="104" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="151" cy="151" r="9" fill="#f472b6"/>
+            <text x="151" y="155" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="100" cy="172" r="9" fill="#f472b6"/>
+            <text x="100" y="176" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="49" cy="151" r="9" fill="#f472b6"/>
+            <text x="49" y="155" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="28" cy="100" r="9" fill="#f472b6"/>
+            <text x="28" y="104" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="49" cy="49" r="9" fill="#f472b6"/>
+            <text x="49" y="53" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+          </svg>
+          <div style="flex:1; min-width:180px;">
+            <div style="font-size:1.3rem; font-weight:900; color:#34d399; margin-bottom:6px;">Neon (Ne) — Z = 10</div>
+            <div style="font-size:1rem; color:var(--text2); margin-bottom:10px; line-height:1.6;">Distribuzione: <strong style="color:white;">1° livello: 2 e⁻ · 2° livello: 8 e⁻</strong></div>
+            <div style="background:rgba(52,211,153,0.15); border-radius:10px; padding:12px; font-size:0.95rem; color:#34d399; font-weight:700;">
+              ✔ Il 2° livello è completo con 8 elettroni → l'atomo è <strong>stabile</strong>. Non ha bisogno di cedere né acquisire elettroni.
+            </div>
+          </div>
+        </div>
+
+        <!-- SODIO -->
+        <div style="background:rgba(251,146,60,0.08); border-radius:16px; padding:20px; border:1px solid rgba(251,146,60,0.3); display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+          <svg viewBox="0 0 220 220" style="width:200px; height:200px; flex-shrink:0;" xmlns="http://www.w3.org/2000/svg">
+            <!-- orbit 1 -->
+            <circle cx="110" cy="110" r="30" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+            <!-- orbit 2 -->
+            <circle cx="110" cy="110" r="60" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+            <!-- orbit 3 -->
+            <circle cx="110" cy="110" r="95" fill="none" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.8"/>
+            <!-- nucleus -->
+            <circle cx="110" cy="110" r="20" fill="rgba(239,68,68,0.2)"/>
+            <circle cx="110" cy="110" r="14" fill="#1e293b" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="110" y="115" text-anchor="middle" font-size="11" fill="white" font-family="Nunito" font-weight="900">Na</text>
+            <!-- 2 e- orbit 1 -->
+            <circle cx="110" cy="80" r="8" fill="#38bdf8"/>
+            <text x="110" y="84" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="110" cy="140" r="8" fill="#38bdf8"/>
+            <text x="110" y="144" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <!-- 8 e- orbit 2 -->
+            <circle cx="110" cy="50" r="8" fill="#f472b6"/><text x="110" y="54" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="152" cy="68" r="8" fill="#f472b6"/><text x="152" y="72" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="170" cy="110" r="8" fill="#f472b6"/><text x="170" y="114" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="152" cy="152" r="8" fill="#f472b6"/><text x="152" y="156" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="110" cy="170" r="8" fill="#f472b6"/><text x="110" y="174" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="68" cy="152" r="8" fill="#f472b6"/><text x="68" y="156" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="50" cy="110" r="8" fill="#f472b6"/><text x="50" y="114" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="68" cy="68" r="8" fill="#f472b6"/><text x="68" y="72" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <!-- 1 e- orbit 3 – highlighted with arrow -->
+            <circle cx="110" cy="15" r="11" fill="#fb923c" stroke="white" stroke-width="2"/>
+            <text x="110" y="20" text-anchor="middle" font-size="10" fill="white" font-family="Nunito" font-weight="900">e⁻</text>
+            <!-- arrow pointing up (away) -->
+            <line x1="110" y1="4" x2="110" y2="-4" stroke="#fb923c" stroke-width="2"/>
+            <polygon points="110,0 106,8 114,8" fill="#fb923c"/>
+          </svg>
+          <div style="flex:1; min-width:180px;">
+            <div style="font-size:1.3rem; font-weight:900; color:#fb923c; margin-bottom:6px;">Sodio (Na) — Z = 11</div>
+            <div style="font-size:1rem; color:var(--text2); margin-bottom:10px; line-height:1.6;">Distribuzione: <strong style="color:white;">1° livello: 2 e⁻ · 2° livello: 8 e⁻ · 3° livello: 1 e⁻</strong></div>
+            <div style="background:rgba(251,146,60,0.15); border-radius:10px; padding:12px; font-size:0.95rem; color:#fb923c; font-weight:700;">
+              ↑ Il 3° livello ha <strong>solo 1 elettrone</strong> (evidenziato in arancione). È molto più conveniente <strong>cederlo</strong> che acquisirne altri 7. Il Sodio tende a perdere quell'elettrone e diventare <strong>Na⁺</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- CLORO -->
+        <div style="background:rgba(56,189,248,0.08); border-radius:16px; padding:20px; border:1px solid rgba(56,189,248,0.3); display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+          <svg viewBox="0 0 220 220" style="width:200px; height:200px; flex-shrink:0;" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="110" r="30" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+            <circle cx="110" cy="110" r="60" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+            <circle cx="110" cy="110" r="95" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.8"/>
+            <circle cx="110" cy="110" r="20" fill="rgba(239,68,68,0.2)"/>
+            <circle cx="110" cy="110" r="14" fill="#1e293b" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="110" y="115" text-anchor="middle" font-size="11" fill="white" font-family="Nunito" font-weight="900">Cl</text>
+            <!-- 2 e- orbit 1 -->
+            <circle cx="110" cy="80" r="8" fill="#38bdf8"/><text x="110" y="84" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="110" cy="140" r="8" fill="#38bdf8"/><text x="110" y="144" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <!-- 8 e- orbit 2 -->
+            <circle cx="110" cy="50" r="8" fill="#f472b6"/><text x="110" y="54" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="152" cy="68" r="8" fill="#f472b6"/><text x="152" y="72" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="170" cy="110" r="8" fill="#f472b6"/><text x="170" y="114" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="152" cy="152" r="8" fill="#f472b6"/><text x="152" y="156" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="110" cy="170" r="8" fill="#f472b6"/><text x="110" y="174" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="68" cy="152" r="8" fill="#f472b6"/><text x="68" y="156" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="50" cy="110" r="8" fill="#f472b6"/><text x="50" y="114" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="68" cy="68" r="8" fill="#f472b6"/><text x="68" y="72" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <!-- 7 e- orbit 3 (angles: 0°,45°,90°,135°,180°,225°,270° — missing 315°=top-right) -->
+            <circle cx="110" cy="15"  r="8" fill="#38bdf8"/><text x="110" y="19"  text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="177" cy="43"  r="8" fill="#38bdf8"/><text x="177" y="47"  text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="205" cy="110" r="8" fill="#38bdf8"/><text x="205" y="114" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="177" cy="177" r="8" fill="#38bdf8"/><text x="177" y="181" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="110" cy="205" r="8" fill="#38bdf8"/><text x="110" y="209" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="43"  cy="177" r="8" fill="#38bdf8"/><text x="43"  y="181" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <circle cx="15"  cy="110" r="8" fill="#38bdf8"/><text x="15"  y="114" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="800">e⁻</text>
+            <!-- missing slot at 315° (top-right): x=110+95*cos(-45°)≈177, y=110+95*sin(-45°)≈43 -->
+            <circle cx="43" cy="43" r="11" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <text x="43" y="48" text-anchor="middle" font-size="14" fill="#38bdf8" font-family="Nunito" font-weight="900">?</text>
+          </svg>
+          <div style="flex:1; min-width:180px;">
+            <div style="font-size:1.3rem; font-weight:900; color:#38bdf8; margin-bottom:6px;">Cloro (Cl) — Z = 17</div>
+            <div style="font-size:1rem; color:var(--text2); margin-bottom:10px; line-height:1.6;">Distribuzione: <strong style="color:white;">1° livello: 2 e⁻ · 2° livello: 8 e⁻ · 3° livello: 7 e⁻</strong></div>
+            <div style="background:rgba(56,189,248,0.15); border-radius:10px; padding:12px; font-size:0.95rem; color:#38bdf8; font-weight:700;">
+              ? Il 3° livello ha <strong>7 elettroni</strong>: manca solo 1 posto (indicato con <strong>?</strong>). È molto più conveniente <strong>acquisire</strong> quell'elettrone che perderne 7. Il Cloro tende ad acquisire 1 elettrone e diventare <strong>Cl⁻</strong>.
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="highlight-box green" style="margin-top:16px; margin-bottom:0;">
+        💡 <strong>Connessione con gli ioni:</strong> il Sodio cede il suo elettrone al Cloro → entrambi raggiungono 8 elettroni nel livello esterno → si forma il sale da cucina (NaCl).
+      </div>
+    </div>
+  </div>
+
+  <!-- NUMERO ATOMICO E MASSA -->
+  <div class="card">
+    <h2><span class="icon">🔢</span> Numero Atomico e Numero di Massa</h2>
+    <div class="compare-grid">
+      <div class="compare-card" style="border-color: rgba(56,189,248,0.3);">
+        <h3 style="color:var(--accent)">⚛️ Numero Atomico (Z)</h3>
+        <div class="big" style="color:var(--accent)">Z</div>
+        <p>= numero di <strong>protoni</strong> nel nucleo</p>
+        <div class="highlight-box" style="margin-top:10px; font-size:0.9rem;">
+          Il numero atomico <strong>identifica</strong> l'elemento: ogni elemento ha un suo Z unico! Es. l'Idrogeno ha Z=1, il Carbonio Z=6.
+        </div>
+      </div>
+      <div class="compare-card" style="border-color: rgba(167,139,250,0.3);">
+        <h3 style="color:var(--accent3)">⚖️ Numero di Massa (A)</h3>
+        <div class="big" style="color:var(--accent3)">A</div>
+        <p>= protoni + neutroni</p>
+        <div class="highlight-box purple" style="margin-top:10px; font-size:0.9rem;">
+          <strong>A = Z + N</strong><br>dove N = numero di neutroni.<br>Es. il Carbonio: Z=6, N=6, quindi A=12.
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box green" style="margin-top:14px;">
+      ⚡ In un atomo <strong>neutro</strong> (non carico), il numero di elettroni = numero di protoni = Z. Se Z=8 (Ossigeno), allora ci sono anche 8 elettroni!
+    </div>
+  </div>
+
+  <!-- IONI -->
+  <div class="card">
+    <h2><span class="icon">⚡</span> Cosa sono gli Ioni?</h2>
+    <p>Un atomo normalmente ha la stessa quantità di protoni e di elettroni, quindi è <strong>elettricamente neutro</strong>. Ma a volte un atomo può <strong>perdere</strong> o <strong>acquistare</strong> degli elettroni, diventando così un <strong>ione</strong> (un atomo carico).</p>
+
+    <!-- SIMPLE LARGE ION DIAGRAMS -->
+    <div style="display:flex; flex-direction:column; gap:20px; margin:20px 0;">
+
+      <!-- CATIONE -->
+      <div style="background:rgba(251,146,60,0.07); border:1px solid rgba(251,146,60,0.3); border-radius:16px; padding:20px;">
+        <div style="font-size:1.2rem; font-weight:900; color:#fb923c; margin-bottom:16px; text-align:center;">⚡ CATIONE — l'atomo perde un elettrone</div>
+        <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;">
+          <!-- Na neutro -->
+          <div style="text-align:center;">
+            <div style="font-weight:800; color:var(--text2); margin-bottom:8px; font-size:0.9rem;">Sodio neutro (Na)</div>
+            <svg viewBox="0 0 160 160" style="width:160px;height:160px;" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="80" cy="80" r="28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+              <circle cx="80" cy="80" r="72" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="5,4" opacity="0.7"/>
+              <circle cx="80" cy="80" r="18" fill="rgba(239,68,68,0.2)"/>
+              <circle cx="80" cy="80" r="13" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+              <text x="80" y="85" text-anchor="middle" font-size="10" fill="white" font-family="Nunito" font-weight="900">Na</text>
+              <!-- 2 e- orbit 1 -->
+              <circle cx="80" cy="52" r="7" fill="#38bdf8"/><text x="80" y="56" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+              <circle cx="80" cy="108" r="7" fill="#38bdf8"/><text x="80" y="112" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+              <!-- 8 e- orbit 2 (simplified: top/bottom/left/right + 4 diagonals) -->
+              <circle cx="80" cy="25" r="6" fill="#f472b6"/>
+              <circle cx="119" cy="41" r="6" fill="#f472b6"/>
+              <circle cx="135" cy="80" r="6" fill="#f472b6"/>
+              <circle cx="119" cy="119" r="6" fill="#f472b6"/>
+              <circle cx="80" cy="135" r="6" fill="#f472b6"/>
+              <circle cx="41" cy="119" r="6" fill="#f472b6"/>
+              <circle cx="25" cy="80" r="6" fill="#f472b6"/>
+              <circle cx="41" cy="41" r="6" fill="#f472b6"/>
+              <!-- 1 e- orbit 3 — orange highlighted -->
+              <circle cx="80" cy="8" r="9" fill="#fb923c" stroke="white" stroke-width="2"/>
+              <text x="80" y="13" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="900">e⁻</text>
+            </svg>
+            <div style="font-size:0.85rem; color:var(--text2); margin-top:6px;">11 protoni · <strong style="color:white;">11 elettroni</strong></div>
+            <div style="font-size:0.8rem; color:#fb923c; margin-top:4px;">Carica netta = 0 (neutro)</div>
+          </div>
+          <!-- arrow -->
+          <div style="text-align:center; font-size:2rem; color:#fb923c; line-height:1;">
+            →<br><span style="font-size:0.85rem; font-weight:800;">perde<br>l'e⁻ arancione</span>
+          </div>
+          <!-- Na+ -->
+          <div style="text-align:center;">
+            <div style="font-weight:800; color:#fb923c; margin-bottom:8px; font-size:0.9rem;">Na⁺ (catione)</div>
+            <svg viewBox="0 0 160 160" style="width:160px;height:160px;" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="80" cy="80" r="28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+              <circle cx="80" cy="80" r="18" fill="rgba(239,68,68,0.2)"/>
+              <circle cx="80" cy="80" r="13" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+              <text x="80" y="85" text-anchor="middle" font-size="10" fill="#fb923c" font-family="Nunito" font-weight="900">Na⁺</text>
+              <circle cx="80" cy="52" r="7" fill="#38bdf8"/><text x="80" y="56" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+              <circle cx="80" cy="108" r="7" fill="#38bdf8"/><text x="80" y="112" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+              <circle cx="80" cy="25" r="6" fill="#f472b6"/>
+              <circle cx="119" cy="41" r="6" fill="#f472b6"/>
+              <circle cx="135" cy="80" r="6" fill="#f472b6"/>
+              <circle cx="119" cy="119" r="6" fill="#f472b6"/>
+              <circle cx="80" cy="135" r="6" fill="#f472b6"/>
+              <circle cx="41" cy="119" r="6" fill="#f472b6"/>
+              <circle cx="25" cy="80" r="6" fill="#f472b6"/>
+              <circle cx="41" cy="41" r="6" fill="#f472b6"/>
+              <!-- empty 3rd orbit -->
+              <circle cx="80" cy="8" r="9" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="4,3" opacity="0.6"/>
+              <text x="80" y="13" text-anchor="middle" font-size="12" fill="#fb923c" font-family="Nunito" font-weight="900">✕</text>
+            </svg>
+            <div style="font-size:0.85rem; color:var(--text2); margin-top:6px;">11 protoni · <strong style="color:white;">10 elettroni</strong></div>
+            <div style="font-size:0.8rem; color:#fb923c; margin-top:4px; font-weight:800;">Carica netta = +1 → CATIONE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANIONE -->
+      <div style="background:rgba(56,189,248,0.07); border:1px solid rgba(56,189,248,0.3); border-radius:16px; padding:20px;">
+        <div style="font-size:1.2rem; font-weight:900; color:#38bdf8; margin-bottom:16px; text-align:center;">⚡ ANIONE — l'atomo acquista un elettrone</div>
+        <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;">
+          <!-- Cl neutro -->
+          <div style="text-align:center;">
+            <div style="font-weight:800; color:var(--text2); margin-bottom:8px; font-size:0.9rem;">Cloro neutro (Cl)</div>
+            <svg viewBox="0 0 160 160" style="width:160px;height:160px;" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="80" cy="80" r="28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+              <circle cx="80" cy="80" r="72" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.7"/>
+              <circle cx="80" cy="80" r="18" fill="rgba(239,68,68,0.2)"/>
+              <circle cx="80" cy="80" r="13" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+              <text x="80" y="85" text-anchor="middle" font-size="10" fill="white" font-family="Nunito" font-weight="900">Cl</text>
+              <circle cx="80" cy="52" r="7" fill="#38bdf8"/><text x="80" y="56" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+              <circle cx="80" cy="108" r="7" fill="#38bdf8"/><text x="80" y="112" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+              <circle cx="80" cy="25" r="6" fill="#f472b6"/><circle cx="119" cy="41" r="6" fill="#f472b6"/>
+              <circle cx="135" cy="80" r="6" fill="#f472b6"/><circle cx="119" cy="119" r="6" fill="#f472b6"/>
+              <circle cx="80" cy="135" r="6" fill="#f472b6"/><circle cx="41" cy="119" r="6" fill="#f472b6"/>
+              <circle cx="25" cy="80" r="6" fill="#f472b6"/><circle cx="41" cy="41" r="6" fill="#f472b6"/>
+              <!-- 7 e- orbit 3, missing one slot -->
+              <circle cx="80" cy="8"   r="6" fill="#38bdf8"/>
+              <circle cx="131" cy="25" r="6" fill="#38bdf8"/>
+              <circle cx="152" cy="80" r="6" fill="#38bdf8"/>
+              <circle cx="131" cy="135" r="6" fill="#38bdf8"/>
+              <circle cx="80" cy="152" r="6" fill="#38bdf8"/>
+              <circle cx="29" cy="135" r="6" fill="#38bdf8"/>
+              <circle cx="8" cy="80"  r="6" fill="#38bdf8"/>
+              <!-- missing slot (dashed circle) -->
+              <circle cx="29" cy="25" r="9" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3"/>
+              <text x="29" y="30" text-anchor="middle" font-size="13" fill="#38bdf8" font-family="Nunito" font-weight="900">?</text>
+            </svg>
+            <div style="font-size:0.85rem; color:var(--text2); margin-top:6px;">17 protoni · <strong style="color:white;">17 elettroni</strong></div>
+            <div style="font-size:0.8rem; color:#38bdf8; margin-top:4px;">Carica netta = 0 (neutro)</div>
+          </div>
+          <!-- arrow -->
+          <div style="text-align:center; font-size:2rem; color:#38bdf8; line-height:1;">
+            →<br><span style="font-size:0.85rem; font-weight:800;">acquista<br>1 e⁻</span>
+          </div>
+          <!-- Cl- -->
+          <div style="text-align:center;">
+            <div style="font-weight:800; color:#38bdf8; margin-bottom:8px; font-size:0.9rem;">Cl⁻ (anione)</div>
+            <svg viewBox="0 0 160 160" style="width:160px;height:160px;" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="80" cy="80" r="28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+              <circle cx="80" cy="80" r="72" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5,4" opacity="0.9"/>
+              <circle cx="80" cy="80" r="18" fill="rgba(239,68,68,0.2)"/>
+              <circle cx="80" cy="80" r="13" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+              <text x="80" y="85" text-anchor="middle" font-size="10" fill="#38bdf8" font-family="Nunito" font-weight="900">Cl⁻</text>
+              <circle cx="80" cy="52" r="7" fill="#38bdf8"/><text x="80" y="56" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+              <circle cx="80" cy="108" r="7" fill="#38bdf8"/><text x="80" y="112" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+              <circle cx="80" cy="25" r="6" fill="#f472b6"/><circle cx="119" cy="41" r="6" fill="#f472b6"/>
+              <circle cx="135" cy="80" r="6" fill="#f472b6"/><circle cx="119" cy="119" r="6" fill="#f472b6"/>
+              <circle cx="80" cy="135" r="6" fill="#f472b6"/><circle cx="41" cy="119" r="6" fill="#f472b6"/>
+              <circle cx="25" cy="80" r="6" fill="#f472b6"/><circle cx="41" cy="41" r="6" fill="#f472b6"/>
+              <!-- 8 e- orbit 3: new one highlighted -->
+              <circle cx="80" cy="8"   r="6" fill="#38bdf8"/>
+              <circle cx="131" cy="25" r="6" fill="#38bdf8"/>
+              <circle cx="152" cy="80" r="6" fill="#38bdf8"/>
+              <circle cx="131" cy="135" r="6" fill="#38bdf8"/>
+              <circle cx="80" cy="152" r="6" fill="#38bdf8"/>
+              <circle cx="29" cy="135" r="6" fill="#38bdf8"/>
+              <circle cx="8" cy="80"  r="6" fill="#38bdf8"/>
+              <!-- new electron highlighted -->
+              <circle cx="29" cy="25" r="9" fill="#38bdf8" stroke="white" stroke-width="2.5"/>
+              <text x="29" y="30" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="900">e⁻</text>
+            </svg>
+            <div style="font-size:0.85rem; color:var(--text2); margin-top:6px;">17 protoni · <strong style="color:white;">18 elettroni</strong></div>
+            <div style="font-size:0.8rem; color:#38bdf8; margin-top:4px; font-weight:800;">Carica netta = −1 → ANIONE</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="highlight-box" style="margin-top:0;">
+      🧠 <strong>Come ricordarlo:</strong> nel termine <em>CATione</em> la radice greca <em>kata-</em> significa "via, verso il basso" → l'elettrone se ne va. Nell'<em>ANione</em>, la radice <em>ana-</em> significa "su, verso" → l'elettrone viene acquisito.
+    </div>
+  </div>
+
+  <!-- ISOTOPI -->
+  <div class="card">
+    <h2><span class="icon">🔄</span> Cosa sono gli Isotopi?</h2>
+    <p>Gli <strong>isotopi</strong> sono atomi dello <strong>stesso elemento</strong> (stesso Z, stessi protoni) ma con un <strong>numero diverso di neutroni</strong>, quindi hanno massa diversa.</p>
+    <div class="highlight-box green">
+      📌 Stessi protoni → stesso elemento chimico → stesso nome e simbolo<br>
+      Neutroni diversi → numero di massa (A) diverso
+    </div>
+    <p style="margin-top:14px;">Esempio: il <strong>Carbonio</strong> (Z = 6) esiste in tre forme diverse, chiamate isotopi:</p>
+
+    <!-- THREE LARGE ISOTOPE CARDS -->
+    <div style="display:flex; flex-direction:column; gap:16px; margin-top:16px;">
+
+      <!-- C-12 -->
+      <div style="background:rgba(52,211,153,0.08); border:1px solid rgba(52,211,153,0.3); border-radius:16px; padding:20px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+        <div style="text-align:center; flex-shrink:0;">
+          <div style="font-size:2.2rem; font-weight:900; color:#34d399; line-height:1;">¹²C</div>
+          <div style="font-size:1rem; font-weight:800; color:white; margin-top:4px;">Carbonio-12</div>
+          <svg viewBox="0 0 120 120" style="width:120px;height:120px;margin-top:8px;" xmlns="http://www.w3.org/2000/svg">
+            <!-- orbit -->
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+            <!-- nucleus -->
+            <circle cx="60" cy="60" r="22" fill="rgba(239,68,68,0.2)"/>
+            <circle cx="60" cy="60" r="17" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+            <!-- 6 protons (red) + 6 neutrons (grey) in nucleus — shown as colored dots -->
+            <circle cx="54" cy="54" r="5" fill="#ef4444"/>
+            <circle cx="60" cy="51" r="5" fill="#64748b"/>
+            <circle cx="66" cy="54" r="5" fill="#ef4444"/>
+            <circle cx="54" cy="64" r="5" fill="#64748b"/>
+            <circle cx="60" cy="67" r="5" fill="#ef4444"/>
+            <circle cx="66" cy="64" r="5" fill="#64748b"/>
+            <!-- 6 electrons on orbit -->
+            <circle cx="60" cy="12" r="7" fill="#34d399"/><text x="60" y="16" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="102" cy="36" r="7" fill="#34d399"/><text x="102" y="40" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="102" cy="84" r="7" fill="#34d399"/><text x="102" y="88" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="60" cy="108" r="7" fill="#34d399"/><text x="60" y="112" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="18" cy="84" r="7" fill="#34d399"/><text x="18" y="88" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="18" cy="36" r="7" fill="#34d399"/><text x="18" y="40" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+          </svg>
+        </div>
+        <div style="flex:1; min-width:160px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; text-align:center;">
+            <div style="background:rgba(239,68,68,0.15); border-radius:10px; padding:10px;">
+              <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Protoni</div>
+              <div style="font-size:1.8rem; font-weight:900; color:#ef4444;">6</div>
+            </div>
+            <div style="background:rgba(100,116,139,0.15); border-radius:10px; padding:10px;">
+              <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Neutroni</div>
+              <div style="font-size:1.8rem; font-weight:900; color:#64748b;">6</div>
+            </div>
+            <div style="background:rgba(52,211,153,0.15); border-radius:10px; padding:10px;">
+              <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Numero di Massa</div>
+              <div style="font-size:1.8rem; font-weight:900; color:#34d399;">12</div>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:0.9rem; color:var(--text2); line-height:1.6;">Il Carbonio-12 è la forma più comune in natura. <strong style="color:white;">6 + 6 = 12</strong></div>
+        </div>
+      </div>
+
+      <!-- C-13 -->
+      <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.3); border-radius:16px; padding:20px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+        <div style="text-align:center; flex-shrink:0;">
+          <div style="font-size:2.2rem; font-weight:900; color:#38bdf8; line-height:1;">¹³C</div>
+          <div style="font-size:1rem; font-weight:800; color:white; margin-top:4px;">Carbonio-13</div>
+          <svg viewBox="0 0 120 120" style="width:120px;height:120px;margin-top:8px;" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+            <circle cx="60" cy="60" r="22" fill="rgba(239,68,68,0.2)"/>
+            <circle cx="60" cy="60" r="17" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+            <!-- 6 protons + 7 neutrons -->
+            <circle cx="52" cy="54" r="4" fill="#ef4444"/>
+            <circle cx="60" cy="50" r="4" fill="#64748b"/>
+            <circle cx="68" cy="54" r="4" fill="#ef4444"/>
+            <circle cx="52" cy="64" r="4" fill="#64748b"/>
+            <circle cx="60" cy="68" r="4" fill="#ef4444"/>
+            <circle cx="68" cy="64" r="4" fill="#64748b"/>
+            <circle cx="60" cy="60" r="4" fill="#64748b"/>
+            <!-- same 6 electrons -->
+            <circle cx="60" cy="12" r="7" fill="#38bdf8"/><text x="60" y="16" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="102" cy="36" r="7" fill="#38bdf8"/><text x="102" y="40" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="102" cy="84" r="7" fill="#38bdf8"/><text x="102" y="88" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="60" cy="108" r="7" fill="#38bdf8"/><text x="60" y="112" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="18" cy="84" r="7" fill="#38bdf8"/><text x="18" y="88" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="18" cy="36" r="7" fill="#38bdf8"/><text x="18" y="40" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+          </svg>
+        </div>
+        <div style="flex:1; min-width:160px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; text-align:center;">
+            <div style="background:rgba(239,68,68,0.15); border-radius:10px; padding:10px;">
+              <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Protoni</div>
+              <div style="font-size:1.8rem; font-weight:900; color:#ef4444;">6</div>
+            </div>
+            <div style="background:rgba(100,116,139,0.2); border-radius:10px; padding:10px; border:2px solid rgba(56,189,248,0.4);">
+              <div style="font-size:0.75rem; color:#38bdf8; text-transform:uppercase; letter-spacing:1px;">Neutroni</div>
+              <div style="font-size:1.8rem; font-weight:900; color:#38bdf8;">7</div>
+            </div>
+            <div style="background:rgba(56,189,248,0.15); border-radius:10px; padding:10px;">
+              <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Numero di Massa</div>
+              <div style="font-size:1.8rem; font-weight:900; color:#38bdf8;">13</div>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:0.9rem; color:var(--text2); line-height:1.6;">Un neutrone in più rispetto al C-12. I protoni sono sempre 6, quindi è sempre Carbonio. <strong style="color:white;">6 + 7 = 13</strong></div>
+        </div>
+      </div>
+
+      <!-- C-14 -->
+      <div style="background:rgba(244,114,182,0.08); border:1px solid rgba(244,114,182,0.3); border-radius:16px; padding:20px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+        <div style="text-align:center; flex-shrink:0;">
+          <div style="font-size:2.2rem; font-weight:900; color:#f472b6; line-height:1;">¹⁴C</div>
+          <div style="font-size:1rem; font-weight:800; color:white; margin-top:4px;">Carbonio-14</div>
+          <svg viewBox="0 0 120 120" style="width:120px;height:120px;margin-top:8px;" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5,4" opacity="0.6"/>
+            <circle cx="60" cy="60" r="23" fill="rgba(239,68,68,0.2)"/>
+            <circle cx="60" cy="60" r="17" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+            <!-- 6 protons + 8 neutrons -->
+            <circle cx="52" cy="53" r="4" fill="#ef4444"/>
+            <circle cx="60" cy="50" r="4" fill="#64748b"/>
+            <circle cx="68" cy="53" r="4" fill="#ef4444"/>
+            <circle cx="52" cy="65" r="4" fill="#64748b"/>
+            <circle cx="60" cy="68" r="4" fill="#ef4444"/>
+            <circle cx="68" cy="65" r="4" fill="#64748b"/>
+            <circle cx="56" cy="60" r="4" fill="#64748b"/>
+            <circle cx="64" cy="60" r="4" fill="#64748b"/>
+            <!-- same 6 electrons -->
+            <circle cx="60" cy="12" r="7" fill="#f472b6"/><text x="60" y="16" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="102" cy="36" r="7" fill="#f472b6"/><text x="102" y="40" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="102" cy="84" r="7" fill="#f472b6"/><text x="102" y="88" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="60" cy="108" r="7" fill="#f472b6"/><text x="60" y="112" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="18" cy="84" r="7" fill="#f472b6"/><text x="18" y="88" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+            <circle cx="18" cy="36" r="7" fill="#f472b6"/><text x="18" y="40" text-anchor="middle" font-size="8" fill="white" font-family="Nunito" font-weight="700">e⁻</text>
+          </svg>
+        </div>
+        <div style="flex:1; min-width:160px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; text-align:center;">
+            <div style="background:rgba(239,68,68,0.15); border-radius:10px; padding:10px;">
+              <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Protoni</div>
+              <div style="font-size:1.8rem; font-weight:900; color:#ef4444;">6</div>
+            </div>
+            <div style="background:rgba(100,116,139,0.2); border-radius:10px; padding:10px; border:2px solid rgba(244,114,182,0.4);">
+              <div style="font-size:0.75rem; color:#f472b6; text-transform:uppercase; letter-spacing:1px;">Neutroni</div>
+              <div style="font-size:1.8rem; font-weight:900; color:#f472b6;">8</div>
+            </div>
+            <div style="background:rgba(244,114,182,0.15); border-radius:10px; padding:10px;">
+              <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Numero di Massa</div>
+              <div style="font-size:1.8rem; font-weight:900; color:#f472b6;">14</div>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:0.9rem; color:var(--text2); line-height:1.6;">Due neutroni in più rispetto al C-12. È radioattivo ed è usato per datare reperti archeologici! <strong style="color:white;">6 + 8 = 14</strong></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; padding:14px; background:rgba(255,255,255,0.03); border-radius:12px; font-size:0.88rem; color:var(--text2);">
+      <span>🔴 <strong style="color:white;">Protoni sempre 6</strong> → sempre Carbonio</span>
+      <span>⚪ <strong style="color:white;">Neutroni diversi</strong> → massa diversa</span>
+      <span>🔵 <strong style="color:white;">Elettroni sempre 6</strong> → stesso comportamento chimico</span>
+    </div>
+
+    <div class="highlight-box orange" style="margin-top:14px;">
+      🏛️ Il <strong>Carbonio-14</strong> è usato dagli archeologi per datare reperti antichi. È radioattivo e decade nel tempo, permettendo di calcolare quanti anni ha un oggetto.
+    </div>
+  </div>
+
+</div>
+<!-- ===================== ATOMO 3D ===================== -->
+<div class="section" id="atomo3d">
+  <div class="card">
+    <h2><span class="icon">⚛️</span> Visualizza l'Atomo</h2>
+    <p>Scegli un elemento e guarda come sono disposti i suoi elettroni nei livelli energetici!</p>
+    <div class="atom-container">
+      <div class="atom-controls">
+        <select id="atomSelect" onchange="drawAtom()">
+          <option value="H">Idrogeno (H) - Z=1</option>
+          <option value="He">Elio (He) - Z=2</option>
+          <option value="Li">Litio (Li) - Z=3</option>
+          <option value="Be">Berillio (Be) - Z=4</option>
+          <option value="B">Boro (B) - Z=5</option>
+          <option value="C" selected>Carbonio (C) - Z=6</option>
+          <option value="N">Azoto (N) - Z=7</option>
+          <option value="O">Ossigeno (O) - Z=8</option>
+          <option value="F">Fluoro (F) - Z=9</option>
+          <option value="Ne">Neon (Ne) - Z=10</option>
+          <option value="Na">Sodio (Na) - Z=11</option>
+          <option value="Mg">Magnesio (Mg) - Z=12</option>
+          <option value="Al">Alluminio (Al) - Z=13</option>
+          <option value="Si">Silicio (Si) - Z=14</option>
+          <option value="P">Fosforo (P) - Z=15</option>
+          <option value="S">Zolfo (S) - Z=16</option>
+          <option value="Cl">Cloro (Cl) - Z=17</option>
+          <option value="Ar">Argon (Ar) - Z=18</option>
+        </select>
+      </div>
+      <canvas id="atom-canvas" width="320" height="320"></canvas>
+      <div class="atom-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Protoni (+)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#94a3b8"></div> Neutroni (0)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div> Elettroni (−)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(255,255,255,0.2); border: 1px dashed #38bdf8"></div> Livello energetico</div>
+      </div>
+      <div id="atom-info" style="margin-top:16px; text-align:center; color:var(--text2); font-size:0.95rem; line-height:1.8;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAVOLA PERIODICA ===================== -->
+<div class="section" id="tavola">
+  <div class="card">
+    <h2><span class="icon">🧪</span> La Tavola Periodica degli Elementi</h2>
+    <p>La tavola periodica è una <strong>mappa</strong> di tutti gli elementi chimici conosciuti, organizzati in base al loro numero atomico (Z) e alle loro proprietà.</p>
+    <div class="compare-grid">
+      <div class="highlight-box" style="margin:0;">
+        📏 <strong>RIGHE = Periodi</strong><br>Indicano quanti livelli energetici ha l'atomo. Al 1° periodo gli atomi hanno 1 solo livello, al 2° periodo ne hanno 2, ecc.
+      </div>
+      <div class="highlight-box pink" style="margin:0;">
+        📊 <strong>COLONNE = Gruppi</strong><br>Gli elementi nella stessa colonna hanno proprietà simili e lo stesso numero di elettroni nell'ultimo livello (elettroni di valenza).
+      </div>
+    </div>
+    <div class="compare-grid" style="margin-top:12px;">
+      <div class="highlight-box purple" style="margin:0;">
+        ⬅️ <strong>SINISTRA = Metalli</strong><br>Conducono elettricità, sono lucidi, malleabili. Es: ferro, oro, rame.
+      </div>
+      <div class="highlight-box green" style="margin:0;">
+        ➡️ <strong>DESTRA = Non Metalli</strong><br>Non conducono (di solito), possono essere gas o solidi fragili. Es: ossigeno, azoto, cloro.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon">🗺️</span> Esplora la Tavola – Clicca su un Elemento!</h2>
+    <div class="ptable-legend">
+      <div class="ptable-legend-item"><div class="ptable-legend-dot" style="background:rgba(251,146,60,0.5)"></div> Metalli alcalini</div>
+      <div class="ptable-legend-item"><div class="ptable-legend-dot" style="background:rgba(250,204,21,0.4)"></div> Metalli alcalino-terrosi</div>
+      <div class="ptable-legend-item"><div class="ptable-legend-dot" style="background:rgba(244,114,182,0.4)"></div> Metalli di transizione</div>
+      <div class="ptable-legend-item"><div class="ptable-legend-dot" style="background:rgba(52,211,153,0.4)"></div> Non metalli</div>
+      <div class="ptable-legend-item"><div class="ptable-legend-dot" style="background:rgba(167,139,250,0.4)"></div> Gas nobili</div>
+      <div class="ptable-legend-item"><div class="ptable-legend-dot" style="background:rgba(56,189,248,0.4)"></div> Metalloidi</div>
+      <div class="ptable-legend-item"><div class="ptable-legend-dot" style="background:rgba(251,191,36,0.3)"></div> Alogeni</div>
+    </div>
+    <div class="ptable-wrap">
+      <div class="ptable" id="ptable"></div>
+    </div>
+    <div class="el-detail" id="el-detail" style="display:none;">
+      <div class="el-detail-sym" id="el-detail-sym"></div>
+      <div class="el-detail-info">
+        <h3 id="el-detail-name"></h3>
+        <div id="el-detail-cat" style="font-size:0.85rem; color:var(--text2); margin-top:4px;"></div>
+        <div class="el-detail-row" id="el-detail-row"></div>
+        <div id="el-detail-desc" style="margin-top:12px; font-size:0.92rem; color:var(--text2); line-height:1.7;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon">🔍</span> Come Leggere un Elemento nella Tavola</h2>
+    <div style="display:flex; justify-content:center; margin:20px 0;">
+      <div style="position:relative; background:var(--card2); border:2px solid var(--accent); border-radius:16px; padding:20px 30px; text-align:center; width:180px;">
+        <div style="font-size:13px; font-weight:800; color:var(--accent)">6</div>
+        <div style="font-size:50px; font-weight:900; color:white; line-height:1;">C</div>
+        <div style="font-size:14px; color:var(--text2)">Carbonio</div>
+        <div style="font-size:12px; color:var(--text2)">12,011</div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:10px;">
+      <div class="highlight-box" style="margin:0;">🔢 Il numero <strong>in alto</strong> = <strong>Numero Atomico (Z)</strong> = quanti protoni ha</div>
+      <div class="highlight-box pink" style="margin:0;">🔤 La <strong>lettera grande</strong> = <strong>Simbolo</strong> dell'elemento</div>
+      <div class="highlight-box purple" style="margin:0;">📝 Il <strong>nome</strong> scritto sotto = nome per esteso dell'elemento</div>
+      <div class="highlight-box green" style="margin:0;">⚖️ Il numero <strong>in basso</strong> = <strong>Massa Atomica media</strong> (in uma)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== QUIZ ===================== -->
+<div class="section" id="quiz">
+  <div class="card">
+    <h2><span class="icon">🎯</span> Quiz – Metti alla Prova le Tue Conoscenze!</h2>
+    <p>Rispondi a tutte le domande, poi vedi il tuo punteggio! 🏆</p>
+    <div id="quiz-progress" class="progress-wrap"></div>
+    <div id="quiz-container"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkQuiz()">✅ Verifica Risposte</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Ricomincia</button>
+    </div>
+    <div id="quiz-score" style="display:none; margin-top:20px;">
+      <div class="score-display" id="quiz-score-num"></div>
+      <div class="score-bar-wrap"><div class="score-bar" id="quiz-score-bar"></div></div>
+      <div id="quiz-score-msg" style="text-align:center; color:var(--text2); margin-top:8px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COMPLETA ===================== -->
+<div class="section" id="completa">
+  <div class="card">
+    <h2><span class="icon">✏️</span> Completa le Frasi!</h2>
+    <p>Scegli la parola giusta dal banco qui sotto e scrivila nello spazio vuoto. Ogni parola va usata una volta sola!</p>
+    <div style="background:rgba(56,189,248,0.07); border:2px dashed rgba(56,189,248,0.35); border-radius:14px; padding:16px 20px; margin-top:16px;">
+      <div style="font-size:0.8rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px;">📦 Banco delle parole</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;" id="word-bank"></div>
+    </div>
+    <div id="fill-container" style="margin-top:20px;"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkFill()">✅ Verifica</button>
+      <button class="btn btn-secondary" onclick="resetFill()">🔄 Ricomincia</button>
+    </div>
+    <div id="fill-score" style="display:none; margin-top:16px;">
+      <div class="score-display" id="fill-score-num"></div>
+      <div id="fill-score-msg" style="text-align:center; color:var(--text2);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COLLEGA ===================== -->
+<div class="section" id="collega">
+  <div class="card">
+    <h2><span class="icon">🔗</span> Collega i Termini!</h2>
+    <p>Prima clicca un termine a sinistra, poi clicca la sua definizione a destra. Collega tutto correttamente!</p>
+    <div id="match-container" style="margin-top:20px;"></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="resetMatch()">🔄 Ricomincia</button>
+    </div>
+    <div id="match-score" style="display:none; margin-top:16px; text-align:center;">
+      <div class="score-display" id="match-score-num"></div>
+      <div id="match-score-msg" style="color:var(--text2);"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+// ============================================================
+// STARS
+// ============================================================
+const starsEl = document.getElementById('stars');
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*3+1;
+  s.style.cssText=`width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s;`;
+  starsEl.appendChild(s);
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    if(b.getAttribute('onclick').includes("'"+id+"'")) b.classList.add('active');
+  });
+  if(id==='atomo3d') drawAtom();
+  if(id==='tavola') buildPTable();
+  if(id==='quiz') initQuiz();
+  if(id==='completa') initFill();
+  if(id==='collega') initMatch();
+}
+
+// ============================================================
+// ATOM VISUALIZER
+// ============================================================
+const atomData = {
+  H:  {name:'Idrogeno', Z:1,  A:1,  shells:[1],         color:'#38bdf8'},
+  He: {name:'Elio',     Z:2,  A:4,  shells:[2],         color:'#a78bfa'},
+  Li: {name:'Litio',    Z:3,  A:7,  shells:[2,1],       color:'#fb923c'},
+  Be: {name:'Berillio', Z:4,  A:9,  shells:[2,2],       color:'#fbbf24'},
+  B:  {name:'Boro',     Z:5,  A:11, shells:[2,3],       color:'#38bdf8'},
+  C:  {name:'Carbonio', Z:6,  A:12, shells:[2,4],       color:'#94a3b8'},
+  N:  {name:'Azoto',    Z:7,  A:14, shells:[2,5],       color:'#34d399'},
+  O:  {name:'Ossigeno', Z:8,  A:16, shells:[2,6],       color:'#f472b6'},
+  F:  {name:'Fluoro',   Z:9,  A:19, shells:[2,7],       color:'#fbbf24'},
+  Ne: {name:'Neon',     Z:10, A:20, shells:[2,8],       color:'#a78bfa'},
+  Na: {name:'Sodio',    Z:11, A:23, shells:[2,8,1],     color:'#fb923c'},
+  Mg: {name:'Magnesio', Z:12, A:24, shells:[2,8,2],     color:'#fbbf24'},
+  Al: {name:'Alluminio',Z:13, A:27, shells:[2,8,3],     color:'#94a3b8'},
+  Si: {name:'Silicio',  Z:14, A:28, shells:[2,8,4],     color:'#38bdf8'},
+  P:  {name:'Fosforo',  Z:15, A:31, shells:[2,8,5],     color:'#fb923c'},
+  S:  {name:'Zolfo',    Z:16, A:32, shells:[2,8,6],     color:'#fbbf24'},
+  Cl: {name:'Cloro',    Z:17, A:35, shells:[2,8,7],     color:'#34d399'},
+  Ar: {name:'Argon',    Z:18, A:40, shells:[2,8,8],     color:'#a78bfa'},
+};
+
+let angleOffset=0;
+let animFrame;
+
+function drawAtom(){
+  cancelAnimationFrame(animFrame);
+  const sym = document.getElementById('atomSelect').value;
+  const d = atomData[sym];
+  const canvas = document.getElementById('atom-canvas');
+  const ctx = canvas.getContext('2d');
+  const W=320, H=320, cx=160, cy=160;
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    // nucleus glow
+    const rNuc = 28;
+    const grd = ctx.createRadialGradient(cx,cy,2,cx,cy,rNuc*2);
+    grd.addColorStop(0,'rgba(239,68,68,0.5)');
+    grd.addColorStop(1,'transparent');
+    ctx.fillStyle=grd;
+    ctx.beginPath(); ctx.arc(cx,cy,rNuc*2,0,Math.PI*2); ctx.fill();
+
+    // nucleus
+    ctx.beginPath(); ctx.arc(cx,cy,rNuc,0,Math.PI*2);
+    ctx.fillStyle='#1e293b'; ctx.fill();
+    ctx.strokeStyle='rgba(239,68,68,0.8)'; ctx.lineWidth=2; ctx.stroke();
+
+    // protons & neutrons in nucleus (just dots)
+    const total = d.Z + (d.A-d.Z);
+    const nucR=16;
+    for(let i=0;i<Math.min(d.Z,6);i++){
+      const a=(i/Math.min(d.Z,6))*Math.PI*2;
+      const rx=cx+Math.cos(a)*nucR*0.55, ry=cy+Math.sin(a)*nucR*0.55;
+      ctx.beginPath(); ctx.arc(rx,ry,4,0,Math.PI*2);
+      ctx.fillStyle='#ef4444'; ctx.fill();
+    }
+    const nn=Math.min(d.A-d.Z,6);
+    for(let i=0;i<nn;i++){
+      const a=(i/Math.max(nn,1))*Math.PI*2+0.3;
+      const rx=cx+Math.cos(a)*nucR*0.3, ry=cy+Math.sin(a)*nucR*0.3;
+      ctx.beginPath(); ctx.arc(rx,ry,4,0,Math.PI*2);
+      ctx.fillStyle='#94a3b8'; ctx.fill();
+    }
+
+    // orbitals & electrons
+    const shellColors=['#38bdf8','#f472b6','#a78bfa'];
+    const shellRadii=[58,98,138];
+    for(let s=0;s<d.shells.length;s++){
+      const r=shellRadii[s];
+      // orbit ring
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(${s===0?'56,189,248':s===1?'244,114,182':'167,139,250'},0.3)`;
+      ctx.lineWidth=1.5; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+
+      // electrons
+      const ne=d.shells[s];
+      for(let e=0;e<ne;e++){
+        const a=(e/ne)*Math.PI*2 + angleOffset*(1+s*0.3);
+        const ex=cx+Math.cos(a)*r, ey=cy+Math.sin(a)*r;
+        // glow
+        const eg=ctx.createRadialGradient(ex,ey,1,ex,ey,8);
+        eg.addColorStop(0,shellColors[s]);
+        eg.addColorStop(1,'transparent');
+        ctx.fillStyle=eg;
+        ctx.beginPath(); ctx.arc(ex,ey,8,0,Math.PI*2); ctx.fill();
+        // dot
+        ctx.beginPath(); ctx.arc(ex,ey,5,0,Math.PI*2);
+        ctx.fillStyle=shellColors[s]; ctx.fill();
+      }
+    }
+
+    // symbol label in nucleus
+    ctx.fillStyle='white'; ctx.font='bold 14px Nunito'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(sym, cx, cy);
+
+    angleOffset+=0.008;
+    animFrame=requestAnimationFrame(frame);
+  }
+  frame();
+
+  // info
+  const neutrons = d.A - d.Z;
+  document.getElementById('atom-info').innerHTML =
+    `<strong style="color:white;font-size:1.1rem">${d.name} (${sym})</strong><br>
+    🔢 Numero Atomico Z = <strong style="color:var(--accent)">${d.Z}</strong> &nbsp;|&nbsp;
+    ⚖️ Numero di Massa A = <strong style="color:var(--accent3)">${d.A}</strong><br>
+    🔴 Protoni: <strong>${d.Z}</strong> &nbsp;|&nbsp;
+    ⚪ Neutroni: <strong>${neutrons}</strong> &nbsp;|&nbsp;
+    🔵 Elettroni: <strong>${d.Z}</strong><br>
+    Distribuzione: <strong style="color:var(--accent4)">${d.shells.join(' – ')}</strong> (1°–2°–3° livello)`;
+}
+
+// ============================================================
+// MINI ATOM CANVASES (ottetto section)
+// ============================================================
+const miniAtoms = {
+  'Ne': { sym:'Ne', shells:[2,8],   neutrons:10, elColor:'#34d399', label:'stabile' },
+  'Na': { sym:'Na', shells:[2,8,1], neutrons:12, elColor:'#fb923c', label:'cede 1 e⁻' },
+  'Cl': { sym:'Cl', shells:[2,8,7], neutrons:18, elColor:'#38bdf8', label:'acquista 1 e⁻' },
+};
+const miniAngles={Ne:0, Na:0, Cl:0};
+const miniFrames={};
+
+function drawMiniAtom(id){
+  const d=miniAtoms[id];
+  const canvas=document.getElementById('mini-'+id);
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const W=160,H=160,cx=80,cy=80;
+  const shellRadii=[26,46,66];
+  const shellColors=['#38bdf8','#f472b6',d.elColor];
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    // nucleus glow
+    const g=ctx.createRadialGradient(cx,cy,2,cx,cy,20);
+    g.addColorStop(0,'rgba(239,68,68,0.5)'); g.addColorStop(1,'transparent');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,20,0,Math.PI*2); ctx.fill();
+    // nucleus circle
+    ctx.beginPath(); ctx.arc(cx,cy,13,0,Math.PI*2);
+    ctx.fillStyle='#1e293b'; ctx.fill();
+    ctx.strokeStyle='rgba(239,68,68,0.8)'; ctx.lineWidth=1.5; ctx.stroke();
+    // proton dots
+    for(let i=0;i<Math.min(d.shells.reduce((a,b)=>a+b,0)<=10?d.shells.reduce((a,b)=>a+b,0):6,6);i++){
+      const a=(i/6)*Math.PI*2;
+      ctx.beginPath(); ctx.arc(cx+Math.cos(a)*5,cy+Math.sin(a)*5,2.5,0,Math.PI*2);
+      ctx.fillStyle='#ef4444'; ctx.fill();
+    }
+    // symbol
+    ctx.fillStyle='white'; ctx.font='bold 9px Nunito'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(d.sym,cx,cy);
+    // shells & electrons
+    d.shells.forEach((ne,s)=>{
+      const r=shellRadii[s];
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(${s===0?'56,189,248':s===1?'244,114,182':d.elColor==='#34d399'?'52,211,153':d.elColor==='#fb923c'?'251,146,60':'56,189,248'},0.35)`;
+      ctx.lineWidth=1; ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]);
+      for(let e=0;e<ne;e++){
+        const a=(e/ne)*Math.PI*2 + miniAngles[id]*(1+s*0.4);
+        const ex=cx+Math.cos(a)*r, ey=cy+Math.sin(a)*r;
+        const eg=ctx.createRadialGradient(ex,ey,1,ex,ey,5);
+        eg.addColorStop(0,shellColors[s]); eg.addColorStop(1,'transparent');
+        ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(ex,ey,5,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(ex,ey,3,0,Math.PI*2);
+        ctx.fillStyle=shellColors[s]; ctx.fill();
+      }
+    });
+    miniAngles[id]+=0.012;
+    miniFrames[id]=requestAnimationFrame(frame);
+  }
+  if(miniFrames[id]) cancelAnimationFrame(miniFrames[id]);
+  frame();
+}
+
+function startMiniAtoms(){
+  // start all three when lezione section is visible
+  ['Ne','Na','Cl'].forEach(id=>drawMiniAtom(id));
+}
+// Start on load since lezione is default
+window.addEventListener('load', ()=>setTimeout(startMiniAtoms, 200));
+
+// ============================================================
+const elements = [
+  {Z:1,sym:'H',name:'Idrogeno',mass:'1,008',cat:'nonmetal',period:1,group:1,desc:'Il più abbondante dell\'universo! È il "carburante" del Sole.'},
+  {Z:2,sym:'He',name:'Elio',mass:'4,003',cat:'noble',period:1,group:18,desc:'Gas nobile usato nei palloncini. Non brucia mai!'},
+  {Z:3,sym:'Li',name:'Litio',mass:'6,941',cat:'alkali',period:2,group:1,desc:'Metallo leggerissimo, usato nelle batterie dei telefoni!'},
+  {Z:4,sym:'Be',name:'Berillio',mass:'9,012',cat:'alkaline',period:2,group:2,desc:'Metallo molto duro e leggero.'},
+  {Z:5,sym:'B',name:'Boro',mass:'10,81',cat:'metalloid',period:2,group:13,desc:'Usato nei detergenti e nel vetro pyrex.'},
+  {Z:6,sym:'C',name:'Carbonio',mass:'12,01',cat:'nonmetal',period:2,group:14,desc:'La base della vita! Diamante e carbone sono entrambi carbonio puro.'},
+  {Z:7,sym:'N',name:'Azoto',mass:'14,01',cat:'nonmetal',period:2,group:15,desc:'Il 78% dell\'aria che respiri è azoto!'},
+  {Z:8,sym:'O',name:'Ossigeno',mass:'16,00',cat:'nonmetal',period:2,group:16,desc:'Indispensabile per la vita. Lo respiriamo ogni secondo!'},
+  {Z:9,sym:'F',name:'Fluoro',mass:'19,00',cat:'halogen',period:2,group:17,desc:'L\'elemento più elettronegativo! È nel dentifricio.'},
+  {Z:10,sym:'Ne',name:'Neon',mass:'20,18',cat:'noble',period:2,group:18,desc:'Usato nelle insegne luminose colorate!'},
+  {Z:11,sym:'Na',name:'Sodio',mass:'22,99',cat:'alkali',period:3,group:1,desc:'Il sodio + cloro = sale da cucina (NaCl)!'},
+  {Z:12,sym:'Mg',name:'Magnesio',mass:'24,31',cat:'alkaline',period:3,group:2,desc:'Usato nelle leghe leggere per aerei e macchine.'},
+  {Z:13,sym:'Al',name:'Alluminio',mass:'26,98',cat:'transition',period:3,group:13,desc:'Il metallo più abbondante nella crosta terrestre!'},
+  {Z:14,sym:'Si',name:'Silicio',mass:'28,09',cat:'metalloid',period:3,group:14,desc:'La base dei computer e della sabbia!'},
+  {Z:15,sym:'P',name:'Fosforo',mass:'30,97',cat:'nonmetal',period:3,group:15,desc:'Nei fertilizzanti, nei fiammiferi e nelle ossa!'},
+  {Z:16,sym:'S',name:'Zolfo',mass:'32,07',cat:'nonmetal',period:3,group:16,desc:'Odore di uova marce. Usato in medicina e chimica.'},
+  {Z:17,sym:'Cl',name:'Cloro',mass:'35,45',cat:'halogen',period:3,group:17,desc:'Usato per disinfettare l\'acqua delle piscine!'},
+  {Z:18,sym:'Ar',name:'Argon',mass:'39,95',cat:'noble',period:3,group:18,desc:'Gas usato nelle lampadine per proteggerle.'},
+  {Z:19,sym:'K',name:'Potassio',mass:'39,10',cat:'alkali',period:4,group:1,desc:'Essenziale per il cuore e i muscoli umani!'},
+  {Z:20,sym:'Ca',name:'Calcio',mass:'40,08',cat:'alkaline',period:4,group:2,desc:'Nelle ossa, nei denti e nel latte!'},
+  {Z:26,sym:'Fe',name:'Ferro',mass:'55,85',cat:'transition',period:4,group:8,desc:'Il metallo più usato dall\'uomo. Chiave nell\'acciaio!'},
+  {Z:29,sym:'Cu',name:'Rame',mass:'63,55',cat:'transition',period:4,group:11,desc:'Usato nei fili elettrici. Conduce molto bene!'},
+  {Z:30,sym:'Zn',name:'Zinco',mass:'65,38',cat:'transition',period:4,group:12,desc:'Protegge il ferro dalla ruggine (zincatura).'},
+  {Z:47,sym:'Ag',name:'Argento',mass:'107,9',cat:'transition',period:5,group:11,desc:'Il miglior conduttore di elettricità!'},
+  {Z:79,sym:'Au',name:'Oro',mass:'197,0',cat:'transition',period:6,group:11,desc:'Non si ossida mai! Usato in gioielli ed elettronica.'},
+  {Z:82,sym:'Pb',name:'Piombo',mass:'207,2',cat:'transition',period:6,group:14,desc:'Molto pesante. Usato come schermatura.'},
+];
+
+let selectedEl=null;
+
+function buildPTable(){
+  const pt=document.getElementById('ptable');
+  if(pt.children.length>0) return;
+  // Simplified visual table with key elements
+  const grid = Array(7).fill(null).map(()=>Array(18).fill(null));
+  const eData = {
+    1:{p:1,g:1}, 2:{p:1,g:18},
+    3:{p:2,g:1}, 4:{p:2,g:2}, 5:{p:2,g:13}, 6:{p:2,g:14}, 7:{p:2,g:15}, 8:{p:2,g:16}, 9:{p:2,g:17}, 10:{p:2,g:18},
+    11:{p:3,g:1}, 12:{p:3,g:2}, 13:{p:3,g:13}, 14:{p:3,g:14}, 15:{p:3,g:15}, 16:{p:3,g:16}, 17:{p:3,g:17}, 18:{p:3,g:18},
+    19:{p:4,g:1}, 20:{p:4,g:2}, 21:{p:4,g:3}, 22:{p:4,g:4}, 23:{p:4,g:5}, 24:{p:4,g:6}, 25:{p:4,g:7}, 26:{p:4,g:8}, 27:{p:4,g:9}, 28:{p:4,g:10}, 29:{p:4,g:11}, 30:{p:4,g:12}, 31:{p:4,g:13}, 32:{p:4,g:14}, 33:{p:4,g:15}, 34:{p:4,g:16}, 35:{p:4,g:17}, 36:{p:4,g:18},
+    47:{p:5,g:11}, 53:{p:5,g:17},
+    79:{p:6,g:11}, 80:{p:6,g:12}, 82:{p:6,g:14},
+  };
+  elements.forEach(e=>{
+    const pos=eData[e.Z];
+    if(pos) { e.period=pos.p; e.group=pos.g; }
+  });
+  pt.innerHTML='';
+  for(let row=0;row<7;row++){
+    for(let col=0;col<18;col++){
+      const el=elements.find(e=>e.period===row+1 && e.group===col+1);
+      const div=document.createElement('div');
+      if(el){
+        div.className=`el ${el.cat}`;
+        div.innerHTML=`<div class="el-num">${el.Z}</div><div class="el-sym">${el.sym}</div><div class="el-name">${el.name.substring(0,7)}</div>`;
+        div.onclick=()=>showElement(el,div);
+      } else {
+        div.className='el el-spacer';
+        div.innerHTML='<div class="el-sym" style="color:transparent">_</div>';
+      }
+      pt.appendChild(div);
+    }
+  }
+}
+
+function showElement(el, div){
+  document.querySelectorAll('.el').forEach(e=>e.classList.remove('selected'));
+  div.classList.add('selected');
+  selectedEl=el;
+  const detail=document.getElementById('el-detail');
+  detail.style.display='flex';
+  const cats={'alkali':'Metallo Alcalino','alkaline':'Metallo Alcalino-Terroso','transition':'Metallo di Transizione','nonmetal':'Non Metallo','noble':'Gas Nobile','metalloid':'Metalloide','halogen':'Alogeno','lanthanide':'Lantanide','actinide':'Attinide'};
+  const colors={'alkali':'var(--accent5)','alkaline':'#fbbf24','transition':'var(--accent2)','nonmetal':'var(--accent4)','noble':'var(--accent3)','metalloid':'var(--accent)','halogen':'#fbbf24'};
+  const c=colors[el.cat]||'white';
+  document.getElementById('el-detail-sym').innerHTML=`<span style="color:${c}">${el.sym}</span>`;
+  document.getElementById('el-detail-sym').style.borderColor=c;
+  document.getElementById('el-detail-name').textContent=el.name;
+  document.getElementById('el-detail-cat').textContent=cats[el.cat]||el.cat;
+  document.getElementById('el-detail-row').innerHTML=`
+    <div class="el-detail-cell"><div class="label">Numero Atomico</div><div class="value">Z = ${el.Z}</div></div>
+    <div class="el-detail-cell"><div class="label">Massa Atomica</div><div class="value">${el.mass}</div></div>
+    <div class="el-detail-cell"><div class="label">Periodo</div><div class="value">${el.period}</div></div>
+    <div class="el-detail-cell"><div class="label">Gruppo</div><div class="value">${el.group}</div></div>
+  `;
+  document.getElementById('el-detail-desc').textContent=el.desc||'';
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+const quizData = [
+  {q:'Dove si trovano i protoni nell\'atomo?', opts:['Intorno al nucleo','Nel nucleo','Nell\'orbitale più esterno','Ovunque nell\'atomo'], ans:1},
+  {q:'Che carica ha l\'elettrone?', opts:['Positiva (+)','Neutra (0)','Negativa (−)','Non ha carica'], ans:2},
+  {q:'Cos\'è il numero atomico (Z)?', opts:['Il numero di neutroni','Il numero di protoni + neutroni','Il numero di protoni','Il numero di elettroni nell\'ultimo livello'], ans:2},
+  {q:'Quanti elettroni può contenere al massimo il 2° livello energetico?', opts:['2','4','8','18'], ans:2},
+  {q:'Un CATIONE è un atomo che…', opts:['Ha acquistato elettroni','Ha perso elettroni','Ha perso protoni','Non ha cambiato nulla'], ans:1},
+  {q:'Cosa sono gli isotopi?', opts:['Atomi di elementi diversi','Atomi dello stesso elemento con diversi neutroni','Atomi dello stesso elemento con diversi protoni','Ioni con carica positiva'], ans:1},
+  {q:'Il numero di massa (A) si calcola come…', opts:['Protoni − Neutroni','Protoni + Elettroni','Protoni + Neutroni','Solo il numero di neutroni'], ans:2},
+  {q:'In quale parte della tavola periodica si trovano i NON METALLI?', opts:['In basso a sinistra','In alto al centro','A destra','A sinistra'], ans:2},
+  {q:'Le COLONNE della tavola periodica si chiamano…', opts:['Periodi','Gruppi','Serie','Livelli'], ans:1},
+  {q:'Un atomo neutro di Ossigeno (Z=8) ha quanti elettroni?', opts:['6','7','8','16'], ans:2},
+];
+
+let quizAnswered=[];
+function initQuiz(){
+  quizAnswered=new Array(quizData.length).fill(null);
+  renderQuiz();
+}
+function renderQuiz(){
+  const c=document.getElementById('quiz-container');
+  const prog=document.getElementById('quiz-progress');
+  c.innerHTML=''; prog.innerHTML='';
+  quizData.forEach((q,i)=>{
+    const d=document.createElement('div'); d.className='quiz-card';
+    d.innerHTML=`<div class="quiz-question">❓ ${i+1}. ${q.q}</div><div class="quiz-options" id="quiz-opts-${i}">
+      ${q.opts.map((o,j)=>`<button class="quiz-opt" id="quiz-opt-${i}-${j}" onclick="selectQuizOpt(${i},${j})">${String.fromCharCode(65+j)}) ${o}</button>`).join('')}
+    </div><div class="quiz-feedback" id="quiz-fb-${i}"></div>`;
+    c.appendChild(d);
+    const dot=document.createElement('div'); dot.className='progress-dot'; dot.id=`qdot-${i}`; prog.appendChild(dot);
+  });
+  document.getElementById('quiz-score').style.display='none';
+}
+function selectQuizOpt(qi,oi){
+  if(quizAnswered[qi]!==null) return;
+  quizAnswered[qi]=oi;
+  document.querySelectorAll(`#quiz-opts-${qi} .quiz-opt`).forEach(b=>b.style.opacity='0.6');
+  document.getElementById(`quiz-opt-${qi}-${oi}`).style.opacity='1';
+  document.getElementById(`quiz-opt-${qi}-${oi}`).style.borderColor='var(--accent3)';
+  document.getElementById(`qdot-${qi}`).classList.add('current');
+}
+function checkQuiz(){
+  let score=0;
+  quizData.forEach((q,i)=>{
+    const chosen=quizAnswered[i];
+    const fb=document.getElementById(`quiz-fb-${i}`);
+    fb.classList.add('show');
+    document.getElementById(`qdot-${i}`).classList.remove('current');
+    if(chosen===null){
+      fb.className='quiz-feedback show ko'; fb.textContent='⚠️ Non hai risposto!';
+    } else if(chosen===q.ans){
+      score++;
+      document.getElementById(`quiz-opt-${i}-${chosen}`).className='quiz-opt correct';
+      fb.className='quiz-feedback show ok'; fb.textContent='✅ Esatto! Ottimo!';
+      document.getElementById(`qdot-${i}`).classList.add('done');
+    } else {
+      document.getElementById(`quiz-opt-${i}-${chosen}`).className='quiz-opt wrong';
+      document.getElementById(`quiz-opt-${i}-${q.ans}`).className='quiz-opt correct';
+      fb.className='quiz-feedback show ko'; fb.textContent=`❌ La risposta corretta era: ${q.opts[q.ans]}`;
+    }
+    document.querySelectorAll(`#quiz-opts-${i} .quiz-opt`).forEach(b=>b.disabled=true);
+  });
+  const sc=document.getElementById('quiz-score');
+  sc.style.display='block';
+  document.getElementById('quiz-score-num').textContent=`${score} / ${quizData.length}`;
+  const pct=Math.round(score/quizData.length*100);
+  document.getElementById('quiz-score-bar').style.width=pct+'%';
+  const msgs=['💪 Riprova ancora, ce la puoi fare!','👍 Non male! Rileggi la lezione e riprova.','🌟 Bravissimo/a! Ottimo risultato!','🏆 Perfetto! Sei un/una fuoriclasse!'];
+  document.getElementById('quiz-score-msg').textContent=pct<40?msgs[0]:pct<70?msgs[1]:pct<90?msgs[2]:msgs[3];
+  sc.scrollIntoView({behavior:'smooth'});
+}
+function resetQuiz(){ initQuiz(); }
+
+// ============================================================
+// FILL IN THE BLANK
+// ============================================================
+const fillData = [
+  {text:'Il ___ si trova al centro dell\'atomo e contiene protoni e neutroni.', ans:'nucleo'},
+  {text:'Il numero ___ (Z) indica quanti protoni ha un atomo.', ans:'atomico'},
+  {text:'Un atomo che acquista elettroni diventa un ___ (carica negativa).', ans:'anione'},
+  {text:'Un atomo che perde elettroni diventa un ___ (carica positiva).', ans:'catione'},
+  {text:'Gli ___ sono atomi dello stesso elemento con diverso numero di neutroni.', ans:'isotopi'},
+  {text:'Il numero di massa si calcola come: protoni + ___.', ans:'neutroni'},
+  {text:'Il 1° livello energetico contiene al massimo ___ elettroni.', ans:'2'},
+  {text:'Le colonne della tavola periodica si chiamano ___.', ans:'gruppi'},
+  {text:'Il simbolo dell\'Ossigeno è ___ e ha numero atomico 8.', ans:'O'},
+  {text:'In un atomo neutro, il numero di elettroni è uguale al numero di ___.', ans:'protoni'},
+];
+
+function initFill(){
+  const c=document.getElementById('fill-container');
+  c.innerHTML='';
+  fillData.forEach((f,i)=>{
+    const div=document.createElement('div');
+    div.className='quiz-card';
+    div.style.lineHeight='2.2';
+    const parts=f.text.split('___');
+    div.innerHTML=`<span class="fill-sentence">${parts[0]}<input class="fill-input" id="fill-${i}" type="text" placeholder="...">${parts[1]}</span>`;
+    c.appendChild(div);
+  });
+  // Build word bank (shuffled)
+  const wb=document.getElementById('word-bank');
+  if(wb){
+    const words=[...fillData.map(f=>f.ans)].sort(()=>Math.random()-0.5);
+    wb.innerHTML=words.map(w=>`<span style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:var(--accent);padding:5px 14px;border-radius:20px;font-weight:800;font-size:0.92rem;cursor:default;">${w}</span>`).join('');
+  }
+  document.getElementById('fill-score').style.display='none';
+}
+function checkFill(){
+  let score=0;
+  fillData.forEach((f,i)=>{
+    const inp=document.getElementById(`fill-${i}`);
+    const val=inp.value.trim().toLowerCase();
+    inp.classList.remove('correct','wrong');
+    if(val===f.ans.toLowerCase()){score++; inp.classList.add('correct');}
+    else { inp.classList.add('wrong'); inp.placeholder=f.ans; }
+  });
+  const sc=document.getElementById('fill-score');
+  sc.style.display='block';
+  document.getElementById('fill-score-num').textContent=`${score} / ${fillData.length}`;
+  const pct=Math.round(score/fillData.length*100);
+  document.getElementById('fill-score-msg').textContent=pct===100?'🏆 Perfetto! Tutte giuste!':pct>=70?'🌟 Ottimo! Controlla le risposte sbagliate.':'💪 Riprova! Le risposte corrette sono evidenziate in rosso.';
+}
+function resetFill(){ initFill(); }
+
+// ============================================================
+// MATCH
+// ============================================================
+const matchData = [
+  {term:'Protone', def:'Particella con carica positiva nel nucleo'},
+  {term:'Elettrone', def:'Particella con carica negativa che orbita'},
+  {term:'Neutrone', def:'Particella senza carica nel nucleo'},
+  {term:'Numero Atomico', def:'Numero di protoni di un elemento'},
+  {term:'Numero di Massa', def:'Somma di protoni e neutroni'},
+  {term:'Catione', def:'Ione con carica positiva (ha perso e⁻)'},
+  {term:'Anione', def:'Ione con carica negativa (ha guadagnato e⁻)'},
+  {term:'Isotopi', def:'Stessi protoni, neutroni diversi'},
+];
+
+let matchSelected=null, matchMatched=[];
+function initMatch(){
+  matchSelected=null; matchMatched=[];
+  const c=document.getElementById('match-container');
+  const shuffledDefs=[...matchData].sort(()=>Math.random()-0.5);
+  c.innerHTML=`<div class="match-grid">
+    <div class="match-col" id="match-terms">${matchData.map((m,i)=>`<div class="match-item" id="mterm-${i}" onclick="selectMatch('term',${i})">${m.term}</div>`).join('')}</div>
+    <div class="match-col" id="match-defs">${shuffledDefs.map((m,i)=>`<div class="match-item" id="mdef-${i}" data-def="${matchData.findIndex(x=>x.def===m.def)}" onclick="selectMatch('def',${i})">${m.def}</div>`).join('')}</div>
+  </div>`;
+  document.getElementById('match-score').style.display='none';
+}
+function selectMatch(type, idx){
+  if(type==='term'){
+    const el=document.getElementById(`mterm-${idx}`);
+    if(el.classList.contains('matched')) return;
+    document.querySelectorAll('#match-terms .match-item').forEach(e=>e.classList.remove('selected'));
+    matchSelected={type:'term', idx};
+    el.classList.add('selected');
+  } else {
+    if(!matchSelected || matchSelected.type!=='term') return;
+    const defEl=document.getElementById(`mdef-${idx}`);
+    if(defEl.classList.contains('matched')) return;
+    const defIdx=parseInt(defEl.dataset.def);
+    const termIdx=matchSelected.idx;
+    document.querySelectorAll('#match-terms .match-item').forEach(e=>e.classList.remove('selected'));
+    if(defIdx===termIdx){
+      document.getElementById(`mterm-${termIdx}`).classList.add('matched');
+      defEl.classList.add('matched');
+      matchMatched.push(termIdx);
+      if(matchMatched.length===matchData.length){
+        document.getElementById('match-score').style.display='block';
+        document.getElementById('match-score-num').textContent='🏆 Perfetto!';
+        document.getElementById('match-score-msg').textContent='Hai collegato tutti i termini correttamente!';
+      }
+    } else {
+      defEl.classList.add('wrong-match');
+      document.getElementById(`mterm-${termIdx}`).style.borderColor='var(--accent2)';
+      setTimeout(()=>{
+        defEl.classList.remove('wrong-match');
+        document.getElementById(`mterm-${termIdx}`).style.borderColor='';
+      }, 800);
+    }
+    matchSelected=null;
+  }
+}
+function resetMatch(){ initMatch(); }
+
+</script>
+
+<!-- ===== FOOTER ===== -->
+<footer style="position:relative; z-index:1; margin-top:40px; border-top:1px solid rgba(255,255,255,0.08); padding:28px 20px 24px; text-align:center;">
+  <div style="display:inline-flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center;">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/4QLiRXhpZgAATU0AKgAAAAgABAE7AAIAAAAIAAABSodpAAQAAAABAAABUpydAAEAAAAQAAACyuocAAcAAAEMAAAAPgAAAAAc6gAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARGFuaWVsYQAABZADAAIAAAAUAAACoJAEAAIAAAAUAAACtJKRAAIAAAADMzkAAJKSAAIAAAADMzkAAOocAAcAAAEMAAABlAAAAAAc6gAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMjAyNjowMzoxMSAxODo0MTo0OAAyMDI2OjAzOjExIDE4OjQxOjQ4AAAARABhAG4AaQBlAGwAYQAAAP/hBBpodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvADw/eHBhY2tldCBiZWdpbj0n77u/JyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+DQo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIi8+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iPjx4bXA6Q3JlYXRlRGF0ZT4yMDI2LTAzLTExVDE4OjQxOjQ4LjM5MzwveG1wOkNyZWF0ZURhdGU+PC9yZGY6RGVzY3JpcHRpb24+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iPjxkYzpjcmVhdG9yPjxyZGY6U2VxIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpsaT5EYW5pZWxhPC9yZGY6bGk+PC9yZGY6U2VxPg0KCQkJPC9kYzpjcmVhdG9yPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8P3hwYWNrZXQgZW5kPSd3Jz8+/9sAQwAHBQUGBQQHBgUGCAcHCAoRCwoJCQoVDxAMERgVGhkYFRgXGx4nIRsdJR0XGCIuIiUoKSssKxogLzMvKjInKisq/9sAQwEHCAgKCQoUCwsUKhwYHCoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq/8AAEQgBxwHFAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8A+kaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKp3esadYX1rZ3t9b29zeMVt4ZZQrSkdQoPWrlABRRRQAUUE4GTwKyNF8V6H4iu7220TUoL2WxcJcCFshCc456EcHkZHFAGvRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVHcXEVpay3Fy6xxRIXd2OAoAyTUleKftD+PDpWix+F9OkxdX433TA8pD/AHfqx/QH1oA8W+JHjm48Z+OrjVoneK2hYR2KhsGNFPDexJ+b8favof4LfEg+NvDpsdUcf2xp6hZTn/Xp0EmPXsffnvivkiul+H3imfwf420/VYGxGsgjuEzw8THDD8uR7gUAfb9FNjkWaJJI2DI6hlI7g15X8dviC3hTwyuk6ZP5eqampAKNhoYejN7Z6A/X0oA4X42fF+W+upvDHhe52WcZKXt1G3MzdCin+6Ocnv8AQc4v7OWpmz+Jr2hPyX1lJHjP8SlXB/JW/OvJa7r4Lz/Z/i5obZxulZP++kYf1oA+yqKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAKOtava6Dol3ql++y3tYmkc+oA6D3PSviDxT4jvPFfiW81nUD++upCwQHiNf4VHsBgV7j+0j40MVva+ErF+ZcXN6Qf4QfkT8Tkn6CvnegAoHFJRQB6hYfH/AMZafpdvZQNZFLeJYkZ4MsQBgZ5rhvEvibU/Futyarrc4mupFC5C7QqjoAOw/wAayaKACum+HEph+JWgODjF9H/OuZrR8PaoNF8R2GpvGZVtLhJSgOCwU5xQB95jpRWH4U8X6P4y0dNQ0O6EyEDzIzw8Tf3WHY/p6ZrcoAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqK6uYrOzmublxHDChkkc9FUDJP5VLXnHx213+xfhdeRI+2XUHW1XHcHlv0BoA+XPF/iGXxV4t1DWZ8j7VMWRSfuJ0VfwGKxaDSUALSUUUAFLSUtACUUtGKAN7wf4w1XwVr8Wp6ROylTiWEn5Jk7qw7j+R5FfZXhDxXp/jPw1baxpb5jlGJIyfmicfeQ+4/UYPevhevX/wBnjxY+k+Nzoc8mLXVUIUE8LMoJX8wCPyoA+paKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr54/af1bdd6FpCt9xJLqQZ9SFU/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k8f/AA50r4h2dnBq09zbtZyM8UluwDDcACOQRg4H5V0WkaXb6JotnpdiGFtZwJBEGOTtUYGT68UAfLnhy+vPgf8AF6e21mJ3sZA0Erqv+tgY5SVfcEDI/wB4V9I2njnwrfaeL238Q6a1vtyXa6Rdv1BOQfY0nizwToXjWxW21+yWbZnyplO2SPP91hz+HSvMJ/2YtAe7Dwa5qMcOeY2SNm/BsD+RoA5P40ePYPiBrGm+GPCAe/ijmz5kSkieU8AJ6gDPPv7V7z4E8N/8Il4G0zRiQZLeH96R0MjHc36k1n+DPhb4a8DOZ9JtWlvCu03dy2+THcDsufYV2NAHzB8H/wDk4XUP+ut7/wChGvp+uG8OfCbQvDPja78TWM1291cmQiKRwY4y5y2MDP5mu5oA8M/ae/5AGgf9fcn/AKLr0L4Tf8kl8O/9eS/1qfx78P8AS/iDpdvZatLcQfZpfNilt2AYHGCOQQQRW1oOi2vh3QLLSNP3fZrOFYY95yxAHUn1oA+a9T/5OyT/ALDMH/oCV9SDpXCTfCTQZ/iUvjR5rv7aJVm+z7x5RkVdobpnsDjOMiu7oA+bv2n/APkYtC/685f/AEMV9CaL/wAgGw/69o//AEEVy/j74XaN8Q5rGXVp7q3kswyq1syjerYJU5B9K7KCFLe3jhiGEjUIo9ABgUAfMP7P3/JYr/8A68bj/wBGx19Q1w3hD4TaF4M8U3uu6XLdvPdI8YjmcFIlZgxC4APUDqTXc0AeT/F3StV0bXtH+IXh6BrifRspewqMl7c5zx6YZgT2zntWTq9ofHmrWXj/AOE2rW6a7BEIruzlcBnXHAdT3xxzwRjB4r20gMCGGQeoNeb658C/CWragb6yF3o1yzbi+nS+WM+wIIH4YoA5u2TxjZeJ7bxf8VtetdE07TlYRWVtLgTsR90ICd2evUnp0q18Pba8+IHxKvPiJfwPb6ZBGbXSYpBhnHQv9Blvxb2rU074CeFbbUFvNVn1HW5FOQNQuNw/IAZH1r0yCCK2gSG3jSKKNQqRooVVA6AAdBQA+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP//Z" alt="Didi Lab Logo"
+         style="width:70px; height:70px; object-fit:contain; border-radius:10px;">
+    <div style="text-align:left;">
+      <div style="font-size:1.15rem; font-weight:900; color:white; line-height:1.2; letter-spacing:0.5px;">Didi's Lab</div>
+      <div style="font-size:0.82rem; font-weight:700; color:#94a3b8; margin-top:3px; letter-spacing:0.3px;">Daniela Fiorini ©</div>
+      <div style="font-size:0.72rem; color:#475569; margin-top:4px;">Materiale didattico realizzato con ❤️ per le classi seconde</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
